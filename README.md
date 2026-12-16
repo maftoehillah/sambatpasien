@@ -45,10 +45,10 @@ Pelayanan, Antrean, Obat, Kebersihan, Fasilitas, Petugas.
 
 ## Teknologi
 
-- PHP 7.4+ (disarankan 8.x) dengan ekstensi `mysqli` dan `fileinfo`
+- PHP 7.4+ (disarankan 8.x) dengan ekstensi `mysqli`, `fileinfo`, `mbstring`, dan `dom`
 - MySQL / MariaDB
 - Tabler 1.5, Tabler Icons, jQuery, DataTables (dimuat lewat CDN, jadi perlu koneksi internet)
-- Dompdf untuk ekspor PDF (sudah disertakan di `vendor/dompdf`)
+- Dompdf 0.8.3 untuk ekspor PDF (sudah disertakan di `vendor/dompdf`, tidak perlu Composer)
 
 ## Struktur Folder
 
@@ -56,10 +56,12 @@ Pelayanan, Antrean, Obat, Kebersihan, Fasilitas, Petugas.
 sambatpasien/
 ├── admin/          # Halaman admin dan petugas
 ├── database/       # pengaduan_db.sql
-├── buktifoto/      # Foto bukti yang diunggah
+├── buktifoto/      # Foto bukti yang diunggah (isinya tidak ikut di-commit)
+├── docs/           # Screenshot untuk README
+├── font/           # Font Nunito dan lisensinya
+├── img/            # Logo aplikasi
 ├── partials/       # head, navbar, footer
-├── img/            # Logo dan ilustrasi
-├── vendor/         # Dompdf dan library lokal
+├── vendor/         # Dompdf (ekspor PDF)
 ├── koneksi.php     # Koneksi DB dan fungsi bantu
 └── index.php       # Dashboard masyarakat
 ```
@@ -87,6 +89,10 @@ sambatpasien/
 ## Pengiriman Email Reset Password
 
 Fitur lupa password memakai fungsi `mail()` bawaan PHP. Di localhost fungsi ini biasanya tidak mengirim email kecuali SMTP sudah dikonfigurasi. Untuk produksi, sebaiknya gunakan SMTP (misalnya PHPMailer).
+
+## Catatan
+
+- Dompdf versi 0.8.3 yang disertakan cukup lama. Di PHP 8.x ia dapat memunculkan peringatan `Deprecated`; pastikan `display_errors` dimatikan agar berkas PDF tidak rusak.
 
 ## Screenshot
 
