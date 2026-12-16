@@ -4,7 +4,6 @@ Sistem layanan pengaduan pasien untuk Puskesmas. Masyarakat atau pasien dapat me
 
 Dibangun dengan PHP native + MySQL/MariaDB, dengan tampilan memakai [Tabler](https://tabler.io/) (tema teal).
 
-[Demo aplikasi](https://pengaduan.arisumardi.my.id/)
 
 ## Hak Akses
 
