@@ -1,0 +1,17 @@
+<header class="navbar navbar-expand-md bg-white border-bottom d-print-none">
+  <div class="container-fluid">
+    <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#admin-menu" aria-label="Buka menu">
+      <i class="ti ti-menu-2"></i>
+    </button>
+    <div class="navbar-brand d-lg-none text-primary fw-bold"><i class="ti ti-heart-handshake me-2"></i>SambatPasien</div>
+    <div class="ms-auto dropdown">
+      <button class="btn btn-ghost-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="ti ti-user-circle me-1"></i><?php echo e($_SESSION['nama'] ?? 'Pengguna'); ?>
+      </button>
+      <div class="dropdown-menu dropdown-menu-end">
+        <a class="dropdown-item text-danger" href="logout.php"><i class="ti ti-logout me-2"></i>Keluar</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="container-fluid p-3 p-md-4">

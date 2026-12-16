@@ -1,0 +1,17 @@
+<?php
+session_start();
+require_once 'koneksi.php';
+
+if (empty($_SESSION['email']) || empty($_SESSION['id_masyarakat']) || $_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_valid($_POST['csrf_token'] ?? null)) {
+  header('Location:login.php?pesan=no');
+  exit;
+}
+
+$id = (int)($_POST['id'] ?? 0);
+$idm = (int)$_SESSION['id_masyarakat'];
+$stmt = mysqli_prepare($koneksi, 'DELETE FROM tbl_pengaduan WHERE id_pengaduan = ? AND id_masyarakat = ? AND balasan_pengaduan = "Belum"');
+mysqli_stmt_bind_param($stmt, 'ii', $id, $idm);
+mysqli_stmt_execute($stmt);
+mysqli_stmt_close($stmt);
+header('Location:daftar-pengaduan.php?pesan=hapus');
+exit;

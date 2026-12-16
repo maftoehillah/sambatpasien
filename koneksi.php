@@ -1,0 +1,88 @@
+<?php 
+$koneksi = mysqli_connect("localhost","root","","pengaduan_db");
+ 
+// Check connection
+if (mysqli_connect_errno()){
+	echo "Koneksi database gagal : " . mysqli_connect_error();
+}
+ 
+
+function tgl_indo($tanggal){
+	if (!$tanggal || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+		return '-';
+	}
+	$bulan = array (
+		1 =>   'Januari',
+		'Februari',
+		'Maret',
+		'April',
+		'Mei',
+		'Juni',
+		'Juli',
+		'Agustus',
+		'September',
+		'Oktober',
+		'November',
+		'Desember'
+	);
+	$pecahkan = explode('-', $tanggal);
+	return $pecahkan[2] . ' ' . $bulan[ (int)$pecahkan[1] ] . ' ' . $pecahkan[0];
+}
+
+function csrf_token(){
+	if (session_status() !== PHP_SESSION_ACTIVE) {
+		session_start();
+	}
+	if (empty($_SESSION['csrf_token'])) {
+		$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+	}
+	return $_SESSION['csrf_token'];
+}
+
+function csrf_valid($token){
+	return is_string($token) && !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
+}
+
+function e($value){
+	return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
+function tabel_tersedia($nama){
+	global $koneksi;
+	$nama = mysqli_real_escape_string($koneksi, $nama);
+	$result = mysqli_query($koneksi, "SELECT 1 FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '$nama' LIMIT 1");
+	return $result && mysqli_num_rows($result) === 1;
+}
+
+function upload_bukti($file, $targetDir){
+	if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+		return null;
+	}
+	if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'] ?? '')) {
+		return false;
+	}
+	$maxBytes = 5 * 1024 * 1024;
+	if (($file['size'] ?? 0) <= 0 || $file['size'] > $maxBytes) {
+		return false;
+	}
+	$finfo = new finfo(FILEINFO_MIME_TYPE);
+	$mime = $finfo->file($file['tmp_name']);
+	$allowed = [
+		'image/jpeg' => 'jpg',
+		'image/png' => 'png',
+		'image/bmp' => 'bmp',
+	];
+	if (!isset($allowed[$mime]) || @getimagesize($file['tmp_name']) === false) {
+		return false;
+	}
+	$filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+	if (!is_dir($targetDir) && !mkdir($targetDir, 0750, true)) {
+		return false;
+	}
+	return move_uploaded_file($file['tmp_name'], rtrim($targetDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $filename) ? $filename : false;
+}
+
+function buat_nomor_tiket(){
+	return 'SP-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
+}
+?>

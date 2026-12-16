@@ -1,0 +1,4 @@
+buktifoto/*
+!buktifoto/.gitkeep
+.env
+*.log

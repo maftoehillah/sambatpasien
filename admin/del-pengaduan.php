@@ -1,0 +1,18 @@
+<?php
+session_start();
+require_once '../koneksi.php';
+if (($_SESSION['level'] ?? '') !== 'Admin' || $_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_valid($_POST['csrf_token'] ?? null)) {
+  header('Location:login.php?pesan=daftar');
+  exit;
+}
+$id = (int)($_POST['id'] ?? 0);
+if ($id < 1) {
+  header('Location:daftar-pengaduan.php?pesan=gagal');
+  exit;
+}
+$stmt = mysqli_prepare($koneksi, 'DELETE FROM tbl_pengaduan WHERE id_pengaduan = ?');
+mysqli_stmt_bind_param($stmt, 'i', $id);
+$ok = mysqli_stmt_execute($stmt);
+mysqli_stmt_close($stmt);
+header('Location:daftar-pengaduan.php?pesan=' . ($ok ? 'hapus' : 'gagal'));
+exit;
