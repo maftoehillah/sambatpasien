@@ -20,7 +20,7 @@ if(isset($_POST['send']) && $IdMasyarakat > 0 && csrf_valid($_POST['csrf_token']
       header('Location:create-pengaduan.php?pesan=ekstensi');
       exit;
   }
-  $kategori = trim($_POST['kategori'] ?? '');
+  $kategori = id_kategori(trim($_POST['kategori'] ?? ''));
   $poli = trim($_POST['poli_unit'] ?? '');
   $tanggalKejadian = $_POST['tanggal_kejadian'] ?? null;
   $tanggalKejadian = preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggalKejadian ?? '') ? $tanggalKejadian : null;
@@ -32,8 +32,8 @@ if(isset($_POST['send']) && $IdMasyarakat > 0 && csrf_valid($_POST['csrf_token']
   $nomorTiket = buat_nomor_tiket();
   if ($bukti === null){
         // jalankan query insert
-      $stmt = mysqli_prepare($koneksi, "INSERT INTO tbl_pengaduan (subjek_pengaduan,kategori,poli_unit,isi_pengaduan,tgl_pengaduan,tanggal_kejadian,bukti_pengaduan,anonim,nomor_tiket,prioritas,balasan_pengaduan,id_masyarakat) VALUES (?, ?, ?, ?, CURDATE(), ?, NULL, ?, ?, ?, ?, ?)");
-      mysqli_stmt_bind_param($stmt, 'sssssisssi', $subjek, $kategori, $poli, $isi, $tanggalKejadian, $anonim, $nomorTiket, $prioritas, $balasan, $IdMasyarakat);
+      $stmt = mysqli_prepare($koneksi, "INSERT INTO tbl_pengaduan (subjek_pengaduan,id_kategori,poli_unit,isi_pengaduan,tgl_pengaduan,tanggal_kejadian,bukti_pengaduan,anonim,nomor_tiket,prioritas,balasan_pengaduan,id_masyarakat) VALUES (?, ?, ?, ?, CURDATE(), ?, NULL, ?, ?, ?, ?, ?)");
+      mysqli_stmt_bind_param($stmt, 'sisssisssi', $subjek, $kategori, $poli, $isi, $tanggalKejadian, $anonim, $nomorTiket, $prioritas, $balasan, $IdMasyarakat);
       $hasil = mysqli_stmt_execute($stmt);
       mysqli_stmt_close($stmt);
       if($hasil) {
@@ -49,8 +49,8 @@ if(isset($_POST['send']) && $IdMasyarakat > 0 && csrf_valid($_POST['csrf_token']
   else{
       $naam = $bukti;
       // jalankan query insert
-      $stmt = mysqli_prepare($koneksi, "INSERT INTO tbl_pengaduan (subjek_pengaduan,kategori,poli_unit,isi_pengaduan,tgl_pengaduan,tanggal_kejadian,bukti_pengaduan,anonim,nomor_tiket,prioritas,balasan_pengaduan,id_masyarakat) VALUES (?, ?, ?, ?, CURDATE(), ?, ?, ?, ?, ?, ?, ?)");
-      mysqli_stmt_bind_param($stmt, 'ssssssisssi', $subjek, $kategori, $poli, $isi, $tanggalKejadian, $naam, $anonim, $nomorTiket, $prioritas, $balasan, $IdMasyarakat);
+      $stmt = mysqli_prepare($koneksi, "INSERT INTO tbl_pengaduan (subjek_pengaduan,id_kategori,poli_unit,isi_pengaduan,tgl_pengaduan,tanggal_kejadian,bukti_pengaduan,anonim,nomor_tiket,prioritas,balasan_pengaduan,id_masyarakat) VALUES (?, ?, ?, ?, CURDATE(), ?, ?, ?, ?, ?, ?, ?)");
+      mysqli_stmt_bind_param($stmt, 'sissssisssi', $subjek, $kategori, $poli, $isi, $tanggalKejadian, $naam, $anonim, $nomorTiket, $prioritas, $balasan, $IdMasyarakat);
       $hasil = mysqli_stmt_execute($stmt);
       mysqli_stmt_close($stmt);
 

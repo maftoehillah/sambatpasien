@@ -15,3 +15,10 @@
   </div>
 </header>
 <main class="container-fluid p-3 p-md-4">
+
+<?php
+$daftarPesan = ['sukses'=>'Data berhasil disimpan.','hapus'=>'Data berhasil dihapus.','gagal'=>'Permintaan gagal diproses.','lengkapi'=>'Lengkapi data terlebih dahulu.','sama'=>'Periksa kembali data yang diisi.'];
+$kodePesan = $_GET['pesan'] ?? '';
+if (is_string($kodePesan) && isset($daftarPesan[$kodePesan])) { ?>
+<div class="alert alert-<?php echo in_array($kodePesan, ['sukses','hapus'], true) ? 'success' : 'danger'; ?>" role="alert"><?php echo $daftarPesan[$kodePesan]; ?></div>
+<?php } ?>

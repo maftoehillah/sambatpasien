@@ -1,9 +1,11 @@
 <?php 
+// Kegagalan query dikembalikan sebagai false (sama di PHP 7.4 dan 8.x)
+mysqli_report(MYSQLI_REPORT_OFF);
 $koneksi = mysqli_connect("localhost","root","","pengaduan_db");
  
 // Check connection
 if (mysqli_connect_errno()){
-	echo "Koneksi database gagal : " . mysqli_connect_error();
+	exit("Koneksi database gagal : " . mysqli_connect_error());
 }
  
 
@@ -80,6 +82,16 @@ function upload_bukti($file, $targetDir){
 		return false;
 	}
 	return move_uploaded_file($file['tmp_name'], rtrim($targetDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $filename) ? $filename : false;
+}
+
+function id_kategori($nama){
+	global $koneksi;
+	$stmt = mysqli_prepare($koneksi, 'SELECT id_kategori FROM tbl_kategori WHERE nama_kategori = ?');
+	mysqli_stmt_bind_param($stmt, 's', $nama);
+	mysqli_stmt_execute($stmt);
+	$row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+	mysqli_stmt_close($stmt);
+	return $row ? (int)$row['id_kategori'] : null;
 }
 
 function buat_nomor_tiket(){

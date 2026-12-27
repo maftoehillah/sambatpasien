@@ -16,7 +16,7 @@ if ($id === (int)($_SESSION['idp'] ?? 0)) {
 }
 $stmt = mysqli_prepare($koneksi, 'DELETE FROM tbl_petugas WHERE id_petugas = ? AND level = \'Petugas\'');
 mysqli_stmt_bind_param($stmt, 'i', $id);
-$ok = mysqli_stmt_execute($stmt);
+$ok = mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) === 1;
 mysqli_stmt_close($stmt);
 header('Location:daftar-petugas.php?pesan=' . ($ok ? 'hapus' : 'gagal'));
 exit;

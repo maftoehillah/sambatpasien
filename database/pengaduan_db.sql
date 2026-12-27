@@ -24,6 +24,21 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Struktur dari tabel `tbl_kategori`
+--
+
+CREATE TABLE `tbl_kategori` (
+  `id_kategori` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `nama_kategori` varchar(40) NOT NULL,
+  UNIQUE KEY `uq_kategori_nama` (`nama_kategori`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `tbl_kategori` (`id_kategori`, `nama_kategori`) VALUES
+(1, 'Pelayanan'), (2, 'Antrean'), (3, 'Obat'), (4, 'Kebersihan'), (5, 'Fasilitas'), (6, 'Petugas');
+
+-- --------------------------------------------------------
+
+--
 -- Struktur dari tabel `tbl_masyarakat`
 --
 
@@ -53,17 +68,16 @@ INSERT INTO `tbl_masyarakat` (`id_masyarakat`, `nik`, `nama`, `email`, `password
 CREATE TABLE `tbl_pengaduan` (
   `id_pengaduan` int(10) NOT NULL,
   `subjek_pengaduan` varchar(150) NOT NULL,
-  `kategori` varchar(40) DEFAULT NULL,
+  `id_kategori` int(11) DEFAULT NULL,
   `poli_unit` varchar(100) DEFAULT NULL,
   `tgl_pengaduan` date NOT NULL,
   `tanggal_kejadian` date DEFAULT NULL,
   `isi_pengaduan` text NOT NULL,
   `bukti_pengaduan` varchar(100) DEFAULT NULL,
   `anonim` tinyint(1) NOT NULL DEFAULT 0,
-  `nomor_tiket` varchar(24) DEFAULT NULL,
+  `nomor_tiket` varchar(24) NOT NULL,
   `prioritas` enum('Rendah','Sedang','Tinggi') NOT NULL DEFAULT 'Sedang',
-  `notifikasi_dibaca` tinyint(1) NOT NULL DEFAULT 1,
-  `balasan_pengaduan` enum('Belum','Proses','Selesai') NOT NULL,
+  `balasan_pengaduan` enum('Belum','Proses','Selesai') NOT NULL DEFAULT 'Belum',
   `id_masyarakat` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -71,11 +85,11 @@ CREATE TABLE `tbl_pengaduan` (
 -- Dumping data untuk tabel `tbl_pengaduan`
 --
 
-INSERT INTO `tbl_pengaduan` (`id_pengaduan`, `subjek_pengaduan`, `kategori`, `poli_unit`, `tgl_pengaduan`, `tanggal_kejadian`, `isi_pengaduan`, `bukti_pengaduan`, `anonim`, `nomor_tiket`, `prioritas`, `notifikasi_dibaca`, `balasan_pengaduan`, `id_masyarakat`) VALUES
-(46, 'Pelayanan Dokter', 'Pelayanan', 'Poli Umum', '2021-04-03', NULL, 'Dokter kurang sopan ketika melayani pasien lansia. Tolong tindak tegas oknum seperti ini. Terimakasih', NULL, 0, 'SP-OLD-000046', 'Tinggi', 1, 'Selesai', 1),
-(47, 'Sarana dan Prasarana', 'Fasilitas', NULL, '2021-04-03', NULL, 'Sarana dan prasarana yang ada di puskesmas ini kurang memadai', NULL, 0, 'SP-OLD-000047', 'Sedang', 1, 'Belum', 1),
-(48, 'Antrian yang Lama', 'Antrean', NULL, '2021-04-03', NULL, 'Tolong perbaiki sistem antrian yang ada di puskesmas ini karena dengan sistem yang sekarang membuat pasien mengantre lebih lama dari biasanya. Mohon tanggapi secepatnya. Terimakasih', NULL, 0, 'SP-OLD-000048', 'Tinggi', 1, 'Belum', 2),
-(49, 'Pelayanan Petugas', 'Petugas', NULL, '2021-04-03', NULL, 'Petugas kurang cepat tanggap terhadap pasien yang sangat membutuhkan bantuan', NULL, 0, 'SP-OLD-000049', 'Sedang', 1, 'Belum', 4);
+INSERT INTO `tbl_pengaduan` (`id_pengaduan`, `subjek_pengaduan`, `id_kategori`, `poli_unit`, `tgl_pengaduan`, `tanggal_kejadian`, `isi_pengaduan`, `bukti_pengaduan`, `anonim`, `nomor_tiket`, `prioritas`, `balasan_pengaduan`, `id_masyarakat`) VALUES
+(46, 'Pelayanan Dokter', 1, 'Poli Umum', '2021-04-03', NULL, 'Dokter kurang sopan ketika melayani pasien lansia. Tolong tindak tegas oknum seperti ini. Terimakasih', NULL, 0, 'SP-OLD-000046', 'Tinggi', 'Selesai', 1),
+(47, 'Sarana dan Prasarana', 5, NULL, '2021-04-03', NULL, 'Sarana dan prasarana yang ada di puskesmas ini kurang memadai', NULL, 0, 'SP-OLD-000047', 'Sedang', 'Belum', 1),
+(48, 'Antrian yang Lama', 2, NULL, '2021-04-03', NULL, 'Tolong perbaiki sistem antrian yang ada di puskesmas ini karena dengan sistem yang sekarang membuat pasien mengantre lebih lama dari biasanya. Mohon tanggapi secepatnya. Terimakasih', NULL, 0, 'SP-OLD-000048', 'Tinggi', 'Belum', 2),
+(49, 'Pelayanan Petugas', 6, NULL, '2021-04-03', NULL, 'Petugas kurang cepat tanggap terhadap pasien yang sangat membutuhkan bantuan', NULL, 0, 'SP-OLD-000049', 'Sedang', 'Belum', 4);
 
 -- --------------------------------------------------------
 
@@ -112,7 +126,7 @@ CREATE TABLE `tbl_tanggapan` (
   `tgl_balas_tanggapan` date NOT NULL,
   `status_tanggapan` enum('Proses','Selesai') NOT NULL,
   `isi_tanggapan` text NOT NULL,
-  `id_petugas` int(10) NOT NULL,
+  `id_petugas` int(10) DEFAULT NULL,
   `id_pengaduan` int(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -168,7 +182,7 @@ ALTER TABLE `tbl_tanggapan`
 
 CREATE TABLE `tbl_password_reset` (
   `id_reset` int(11) NOT NULL,
-  `email` varchar(100) NOT NULL,
+  `email` varchar(50) NOT NULL,
   `token_hash` char(64) NOT NULL,
   `expires_at` datetime NOT NULL,
   `used_at` datetime DEFAULT NULL
@@ -177,7 +191,7 @@ CREATE TABLE `tbl_password_reset` (
 ALTER TABLE `tbl_password_reset`
   ADD PRIMARY KEY (`id_reset`),
   ADD KEY `idx_password_reset_email` (`email`),
-  ADD KEY `idx_password_reset_token` (`token_hash`);
+  ADD UNIQUE KEY `uq_password_reset_token` (`token_hash`);
 
 ALTER TABLE `tbl_password_reset`
   MODIFY `id_reset` int(11) NOT NULL AUTO_INCREMENT;
@@ -188,8 +202,7 @@ ALTER TABLE `tbl_password_reset`
 
 CREATE TABLE `tbl_notifikasi` (
   `id_notifikasi` int(11) NOT NULL,
-  `id_masyarakat` int(11) NOT NULL,
-  `id_pengaduan` int(11) NOT NULL,
+  `id_pengaduan` int(10) NOT NULL,
   `judul` varchar(150) NOT NULL,
   `pesan` varchar(255) NOT NULL,
   `sudah_dibaca` tinyint(1) NOT NULL DEFAULT 0,
@@ -198,7 +211,7 @@ CREATE TABLE `tbl_notifikasi` (
 
 ALTER TABLE `tbl_notifikasi`
   ADD PRIMARY KEY (`id_notifikasi`),
-  ADD KEY `idx_notifikasi_masyarakat` (`id_masyarakat`,`sudah_dibaca`);
+  ADD KEY `idx_notifikasi_pengaduan` (`id_pengaduan`,`sudah_dibaca`);
 
 ALTER TABLE `tbl_notifikasi`
   MODIFY `id_notifikasi` int(11) NOT NULL AUTO_INCREMENT;
@@ -230,6 +243,25 @@ ALTER TABLE `tbl_petugas`
 --
 ALTER TABLE `tbl_tanggapan`
   MODIFY `id_tanggapan` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- UNIQUE dan FOREIGN KEY
+--
+ALTER TABLE `tbl_masyarakat`
+  ADD UNIQUE KEY `uq_masyarakat_nik` (`nik`),
+  ADD UNIQUE KEY `uq_masyarakat_email` (`email`);
+ALTER TABLE `tbl_petugas`
+  ADD UNIQUE KEY `uq_petugas_email` (`email`);
+ALTER TABLE `tbl_pengaduan`
+  ADD CONSTRAINT `fk_pengaduan_masyarakat` FOREIGN KEY (`id_masyarakat`) REFERENCES `tbl_masyarakat` (`id_masyarakat`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_pengaduan_kategori` FOREIGN KEY (`id_kategori`) REFERENCES `tbl_kategori` (`id_kategori`) ON DELETE RESTRICT;
+ALTER TABLE `tbl_tanggapan`
+  ADD CONSTRAINT `fk_tanggapan_pengaduan` FOREIGN KEY (`id_pengaduan`) REFERENCES `tbl_pengaduan` (`id_pengaduan`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_tanggapan_petugas` FOREIGN KEY (`id_petugas`) REFERENCES `tbl_petugas` (`id_petugas`) ON DELETE SET NULL;
+ALTER TABLE `tbl_notifikasi`
+  ADD CONSTRAINT `fk_notifikasi_pengaduan` FOREIGN KEY (`id_pengaduan`) REFERENCES `tbl_pengaduan` (`id_pengaduan`) ON DELETE CASCADE;
+ALTER TABLE `tbl_password_reset`
+  ADD CONSTRAINT `fk_reset_email` FOREIGN KEY (`email`) REFERENCES `tbl_masyarakat` (`email`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

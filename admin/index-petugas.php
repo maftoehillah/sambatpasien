@@ -50,7 +50,7 @@ include __DIR__ . '/partials/navbar.php';
       </div>
       <div class="card-body dashboard-list">
         <?php
-        $latest = mysqli_query($koneksi, "SELECT id_pengaduan, nomor_tiket, subjek_pengaduan, kategori, prioritas, tgl_pengaduan, balasan_pengaduan FROM tbl_pengaduan ORDER BY id_pengaduan DESC LIMIT 5");
+        $latest = mysqli_query($koneksi, "SELECT p.id_pengaduan, p.nomor_tiket, p.subjek_pengaduan, k.nama_kategori AS kategori, p.prioritas, p.tgl_pengaduan, p.balasan_pengaduan FROM tbl_pengaduan p LEFT JOIN tbl_kategori k ON k.id_kategori=p.id_kategori ORDER BY p.id_pengaduan DESC LIMIT 5");
         if ($latest && mysqli_num_rows($latest) > 0) {
           while ($item = mysqli_fetch_assoc($latest)) {
             $itemStatus = $item['balasan_pengaduan'] === 'Belum' ? 'danger' : ($item['balasan_pengaduan'] === 'Proses' ? 'warning' : 'success');

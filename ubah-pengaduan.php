@@ -1,6 +1,6 @@
 <?php
 session_start(); if(empty($_SESSION['email'])) { header("location:login.php?pesan=no"); exit; }
-$page='Buat'; $page_title='Ubah Pengaduan'; $base_path=''; include 'koneksi.php'; $id=(int)($_GET['id'] ?? 0); $idm=(int)$_SESSION['id_masyarakat']; $stmt=mysqli_prepare($koneksi,'SELECT * FROM tbl_pengaduan WHERE id_pengaduan = ? AND id_masyarakat = ? LIMIT 1'); mysqli_stmt_bind_param($stmt,'ii',$id,$idm); mysqli_stmt_execute($stmt); $data=mysqli_stmt_get_result($stmt); $row=mysqli_fetch_array($data); mysqli_stmt_close($stmt); if(!$row || $row['balasan_pengaduan'] !== 'Belum') { header('Location:daftar-pengaduan.php?pesan=terkunci'); exit; }
+$page='Buat'; $page_title='Ubah Pengaduan'; $base_path=''; include 'koneksi.php'; $id=(int)($_GET['id'] ?? 0); $idm=(int)$_SESSION['id_masyarakat']; $stmt=mysqli_prepare($koneksi,'SELECT p.*, k.nama_kategori AS kategori FROM tbl_pengaduan p LEFT JOIN tbl_kategori k ON k.id_kategori=p.id_kategori WHERE p.id_pengaduan = ? AND p.id_masyarakat = ? LIMIT 1'); mysqli_stmt_bind_param($stmt,'ii',$id,$idm); mysqli_stmt_execute($stmt); $data=mysqli_stmt_get_result($stmt); $row=mysqli_fetch_array($data); mysqli_stmt_close($stmt); if(!$row || $row['balasan_pengaduan'] !== 'Belum') { header('Location:daftar-pengaduan.php?pesan=terkunci'); exit; }
 include 'partials/head.php'; include 'partials/navbar.php';
 ?>
 <div class="mb-4"><div class="page-kicker">Rincian laporan</div><h1 class="page-heading mb-1">Ubah Laporan</h1><div class="text-secondary">Perbarui laporan sebelum petugas memberikan tanggapan.</div></div>

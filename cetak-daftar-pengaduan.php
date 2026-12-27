@@ -1,4 +1,5 @@
 <?php
+ini_set('display_errors', '0'); // peringatan Dompdf lama tidak boleh ikut masuk ke berkas PDF
 session_start(); require_once 'koneksi.php'; require_once 'vendor/dompdf/autoload.inc.php';
 if (empty($_SESSION['id_masyarakat'])) { header('Location:login.php?pesan=no'); exit; }
 $stmt=mysqli_prepare($koneksi,'SELECT id_pengaduan,nomor_tiket,subjek_pengaduan,tgl_pengaduan,balasan_pengaduan FROM tbl_pengaduan WHERE id_masyarakat=? ORDER BY id_pengaduan DESC'); mysqli_stmt_bind_param($stmt,'i',$_SESSION['id_masyarakat']); mysqli_stmt_execute($stmt); $result=mysqli_stmt_get_result($stmt); $rows=''; $no=1;

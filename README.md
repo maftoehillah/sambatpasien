@@ -47,7 +47,7 @@ Pelayanan, Antrean, Obat, Kebersihan, Fasilitas, Petugas.
 - PHP 7.4+ (disarankan 8.x) dengan ekstensi `mysqli`, `fileinfo`, `mbstring`, dan `dom`
 - MySQL / MariaDB
 - Tabler 1.5, Tabler Icons, jQuery, DataTables (dimuat lewat CDN, jadi perlu koneksi internet)
-- Dompdf 0.8.3 untuk ekspor PDF (sudah disertakan di `vendor/dompdf`, tidak perlu Composer)
+- Dompdf 3.1.6 untuk ekspor PDF (sudah disertakan di `vendor/dompdf`, tidak perlu Composer)
 
 ## Struktur Folder
 
@@ -75,6 +75,8 @@ sambatpasien/
 6. Pastikan folder `buktifoto/` dapat ditulis oleh web server.
 7. Buka `http://localhost/sambatpasien/` di browser.
 
+**Sudah punya database versi lama?** Jangan impor ulang. Backup dulu, lalu impor `database/migrasi.sql` sekali ke database tersebut.
+
 ## Akun Demo
 
 | Peran | Email | Password | Halaman login |
@@ -88,10 +90,6 @@ sambatpasien/
 ## Pengiriman Email Reset Password
 
 Fitur lupa password memakai fungsi `mail()` bawaan PHP. Di localhost fungsi ini biasanya tidak mengirim email kecuali SMTP sudah dikonfigurasi. Untuk produksi, sebaiknya gunakan SMTP (misalnya PHPMailer).
-
-## Catatan
-
-- Dompdf versi 0.8.3 yang disertakan cukup lama. Di PHP 8.x ia dapat memunculkan peringatan `Deprecated`; pastikan `display_errors` dimatikan agar berkas PDF tidak rusak.
 
 ## Screenshot
 

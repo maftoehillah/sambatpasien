@@ -1,4 +1,5 @@
 <?php
+ini_set('display_errors', '0'); // peringatan Dompdf lama tidak boleh ikut masuk ke berkas PDF
 session_start();
 require_once '../koneksi.php';
 require_once '../vendor/dompdf/autoload.inc.php';

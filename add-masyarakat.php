@@ -29,11 +29,22 @@ if (mysqli_stmt_num_rows($check) > 0) {
 }
 mysqli_stmt_close($check);
 
+$check = mysqli_prepare($koneksi, 'SELECT id_masyarakat FROM tbl_masyarakat WHERE nik = ? LIMIT 1');
+mysqli_stmt_bind_param($check, 's', $nik);
+mysqli_stmt_execute($check);
+mysqli_stmt_store_result($check);
+$nikDipakai = mysqli_stmt_num_rows($check) > 0;
+mysqli_stmt_close($check);
+if ($nikDipakai) {
+  header('Location:register.php?pesan=nik');
+  exit;
+}
+
 $hash = password_hash($password, PASSWORD_DEFAULT);
 $stmt = mysqli_prepare($koneksi, 'INSERT INTO tbl_masyarakat (nik, nama, email, password) VALUES (?, ?, ?, ?)');
 mysqli_stmt_bind_param($stmt, 'ssss', $nik, $nama, $email, $hash);
 $ok = mysqli_stmt_execute($stmt);
 mysqli_stmt_close($stmt);
 
-header('Location:login.php?pesan=terdaftar');
+header('Location:' . ($ok ? 'login.php?pesan=terdaftar' : 'register.php?pesan=gagal'));
 exit;

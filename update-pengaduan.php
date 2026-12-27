@@ -9,7 +9,7 @@ if (empty($_SESSION['email']) || empty($_SESSION['id_masyarakat']) || $_SERVER['
 
 $subjek = trim($_POST['subjek'] ?? '');
 $isi = trim($_POST['isi'] ?? '');
-$kategori = trim($_POST['kategori'] ?? '');
+$kategori = id_kategori(trim($_POST['kategori'] ?? ''));
 $poli = trim($_POST['poli_unit'] ?? '');
 $tanggalKejadian = $_POST['tanggal_kejadian'] ?? null;
 $tanggalKejadian = preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggalKejadian ?? '') ? $tanggalKejadian : null;
@@ -42,8 +42,8 @@ if ($uploaded !== null) {
   $filename = $uploaded;
 }
 
-$stmt = mysqli_prepare($koneksi, 'UPDATE tbl_pengaduan SET subjek_pengaduan = ?, kategori = ?, poli_unit = ?, tanggal_kejadian = ?, isi_pengaduan = ?, bukti_pengaduan = ? WHERE id_pengaduan = ? AND id_masyarakat = ? AND balasan_pengaduan = "Belum"');
-mysqli_stmt_bind_param($stmt, 'ssssssii', $subjek, $kategori, $poli, $tanggalKejadian, $isi, $filename, $id, $idm);
+$stmt = mysqli_prepare($koneksi, 'UPDATE tbl_pengaduan SET subjek_pengaduan = ?, id_kategori = ?, poli_unit = ?, tanggal_kejadian = ?, isi_pengaduan = ?, bukti_pengaduan = ? WHERE id_pengaduan = ? AND id_masyarakat = ? AND balasan_pengaduan = "Belum"');
+mysqli_stmt_bind_param($stmt, 'sissssii', $subjek, $kategori, $poli, $tanggalKejadian, $isi, $filename, $id, $idm);
 $ok = mysqli_stmt_execute($stmt);
 mysqli_stmt_close($stmt);
 header('Location:daftar-pengaduan.php?pesan=' . ($ok ? 'sukses' : 'gagal'));

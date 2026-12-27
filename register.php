@@ -21,7 +21,7 @@ include 'partials/login-head.php';
               <p class="text-secondary mb-0">Daftarkan diri untuk membuat laporan dan melihat jawabannya.</p>
             </div>
             <?php if (isset($_GET['pesan'])) { ?>
-              <div class="alert alert-danger" role="alert"><?php echo $_GET['pesan'] === 'email' ? 'Email sudah terdaftar.' : 'Pastikan semua data diisi dengan benar.'; ?></div>
+              <div class="alert alert-danger" role="alert"><?php echo $_GET['pesan'] === 'email' ? 'Email sudah terdaftar.' : ($_GET['pesan'] === 'nik' ? 'NIK sudah terdaftar.' : 'Pastikan semua data diisi dengan benar.'); ?></div>
             <?php } ?>
             <form action="add-masyarakat.php" method="post">
               <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">

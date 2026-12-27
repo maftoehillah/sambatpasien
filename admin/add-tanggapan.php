@@ -30,11 +30,11 @@ if(in_array($_SESSION['level'] ?? '', ['Admin', 'Petugas'], true) && isset($_POS
         mysqli_stmt_bind_param($update, 'si', $status, $IdPengaduan);
         mysqli_stmt_execute($update);
         mysqli_stmt_close($update);
-        $notify = tabel_tersedia('tbl_notifikasi') ? mysqli_prepare($koneksi, "INSERT INTO tbl_notifikasi (id_masyarakat, id_pengaduan, judul, pesan) SELECT id_masyarakat, id_pengaduan, ?, ? FROM tbl_pengaduan WHERE id_pengaduan = ?") : false;
+        $notify = tabel_tersedia('tbl_notifikasi') ? mysqli_prepare($koneksi, "INSERT INTO tbl_notifikasi (id_pengaduan, judul, pesan) VALUES (?, ?, ?)") : false;
         if ($notify) {
           $judulNotifikasi = 'Pengaduan mendapat tanggapan';
           $pesanNotifikasi = 'Status laporan Anda diperbarui menjadi ' . ($status === 'Selesai' ? 'selesai' : 'sedang ditangani') . '. Buka detail untuk membaca tanggapan petugas.';
-          mysqli_stmt_bind_param($notify, 'ssi', $judulNotifikasi, $pesanNotifikasi, $IdPengaduan);
+          mysqli_stmt_bind_param($notify, 'iss', $IdPengaduan, $judulNotifikasi, $pesanNotifikasi);
           mysqli_stmt_execute($notify);
           mysqli_stmt_close($notify);
         }
