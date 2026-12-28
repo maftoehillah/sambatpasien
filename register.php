@@ -9,12 +9,7 @@ $base_path = '';
 $page_title = 'Daftar Pasien';
 include 'partials/login-head.php';
 ?>
-<main class="login-page py-4">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-12 col-sm-9 col-md-6 col-lg-5">
-        <div class="card card-md shadow-sm">
-          <div class="card-body p-4 p-md-5">
+<?php include __DIR__ . '/partials/auth-open.php'; ?>
             <div class="text-center mb-4">
               <div class="login-brand"><i class="ti ti-heart-handshake me-2"></i>SambatPasien</div>
               <h1 class="h2 mt-3 mb-1">Daftar Pasien</h1>
@@ -33,12 +28,7 @@ include 'partials/login-head.php';
               <button class="btn btn-primary w-100" type="submit" name="daftar" id="register-submit"><i class="ti ti-user-plus me-2"></i>Daftar akun</button>
             </form>
             <div class="text-center text-secondary mt-4">Sudah memiliki akun? <a href="login.php">Login pasien</a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
+<?php include __DIR__ . '/partials/auth-close.php'; ?>
 <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/js/tabler.min.js"></script>
 <script>document.querySelectorAll('[data-password-toggle]').forEach(function(button){button.addEventListener('click',function(){var input=document.getElementById(button.getAttribute('data-password-toggle'));var icon=button.querySelector('i');input.type=input.type==='password'?'text':'password';icon.className=input.type==='password'?'ti ti-eye':'ti ti-eye-off';button.setAttribute('aria-label',input.type==='password'?'Tampilkan kata sandi':'Sembunyikan kata sandi');});});</script>
 </body>

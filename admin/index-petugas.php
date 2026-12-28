@@ -16,7 +16,7 @@ include __DIR__ . '/partials/navbar.php';
   <div><div class="page-kicker">Ruang kerja</div><h1 class="page-heading mb-1">Dashboard Petugas</h1><div class="text-secondary">Lihat antrean laporan dan catat tindak lanjutnya.</div></div>
   <span class="badge bg-teal-lt text-teal"><i class="ti ti-user-check me-1"></i>Petugas</span>
 </div>
-<div class="card action-card mb-4"><div class="card-body d-flex align-items-center gap-3"><div class="avatar avatar-lg bg-teal-lt"><i class="ti ti-inbox fs-2"></i></div><div class="flex-fill"><div class="section-title">Antrean yang perlu dikerjakan</div><div class="text-secondary">Mulai dari laporan yang belum ditanggapi dan tulis jawaban yang mudah dipahami.</div></div><a class="btn btn-primary d-none d-sm-inline-flex" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right ms-2"></i></a></div></div>
+<div class="card action-card mb-4"><div class="card-body d-flex align-items-center gap-3"><div class="avatar avatar-lg bg-teal-lt"><i class="ti ti-inbox fs-2"></i></div><div class="flex-fill"><div class="section-title">Antrean yang perlu dikerjakan</div><div class="text-secondary">Mulai dari laporan yang belum ditanggapi dan tulis jawaban yang mudah dipahami.</div></div><a class="btn btn-primary d-none d-sm-inline-flex flex-shrink-0" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right ms-2"></i></a></div></div>
 <div class="alert alert-primary" role="alert"><i class="ti ti-info-circle me-2"></i>Selamat datang, <strong><?php echo e($_SESSION['nama']); ?></strong>. Periksa antrean laporan yang perlu ditanggapi.</div>
 <div class="row row-deck row-cards">
   <?php
