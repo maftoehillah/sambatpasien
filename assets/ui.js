@@ -40,4 +40,14 @@
     all('form[data-sent]').forEach((f) => delete f.dataset.sent);
     all('.btn-loading').forEach((b) => b.classList.remove('btn-loading'));
   });
+  // Label kolom untuk tampilan kartu di ponsel
+  all('table.table-app').forEach((t) => {
+    const heads = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    const label = () => [...t.tBodies[0].rows].forEach((r) => [...r.cells].forEach((c, i) => {
+      if (!c.classList.contains('dt-empty')) c.dataset.label = heads[i] || '';
+    }));
+    label();
+    t.classList.add('ui-cards');
+    new MutationObserver(label).observe(t.tBodies[0], { childList: true });
+  });
 })();

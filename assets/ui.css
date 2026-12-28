@@ -14,3 +14,28 @@ main{animation:ui-fade .25s ease-out}@keyframes ui-fade{from{opacity:0}}
 .ui-error{color:#b42318;font-size:.875rem;margin-top:.25rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ts-control{cursor:pointer}
+@media (min-width:576px){
+.table-app>:not(caption)>*>*{padding-left:.5rem!important;padding-right:.5rem!important}
+.table-app tr>:last-child{position:sticky;right:0;background:#fff;box-shadow:-6px 0 8px -6px rgba(0,0,0,.2)}
+.table-app thead tr>:last-child{background:#f0f3f7}
+}
+@media (max-width:575.98px){
+.table-responsive:has(.ui-cards){border:0;overflow:visible}
+.table.ui-cards{display:block;min-width:0!important;width:100%!important}
+.ui-cards colgroup,.ui-cards thead{display:none!important}
+.ui-cards tbody,.ui-cards tr{display:block!important;width:100%!important}
+.ui-cards tr{border:1px solid #d8dee8;border-radius:.75rem;background:#fff;padding:.6rem;margin-bottom:.75rem}
+.ui-cards td{display:flex!important;gap:.75rem;width:auto!important;min-width:0!important;border:0!important;text-align:left!important;white-space:normal!important;padding:.3rem .4rem!important;overflow-wrap:anywhere}
+.ui-cards td[data-label]::before{content:attr(data-label)!important;flex:0 0 6rem;color:#52606d;font-size:.8rem;font-weight:700;text-transform:none}
+.ui-cards td[data-label="No"]{display:none!important}
+}
+@media (max-width:575.98px){.ui-cards .btn-list{flex-wrap:wrap!important}}
+@media (min-width:576px) and (max-width:1399.98px){
+.table-app{font-size:.875rem}
+.table-app thead th{white-space:normal!important;letter-spacing:0!important}
+.table-app td:nth-child(2){min-width:0!important}
+.table-app td:nth-child(3){white-space:normal!important}
+.table-app td .btn-list{flex-direction:column!important;align-items:stretch;gap:.25rem}
+.table-app .btn{padding:.3rem .6rem;font-size:.85rem}
+.table-app code{white-space:normal}
+}

@@ -5,7 +5,7 @@
 <?php } ?>
 <div class="sidebar-section-label">Kelola layanan</div>
 <?php $pendingQueue = 0; $queueResult = mysqli_query($koneksi, "SELECT COUNT(*) AS jumlah FROM tbl_pengaduan p WHERE p.balasan_pengaduan = 'Belum' AND NOT EXISTS (SELECT 1 FROM tbl_tanggapan t WHERE t.id_pengaduan = p.id_pengaduan)"); if ($queueResult) { $pendingQueue = (int)mysqli_fetch_assoc($queueResult)['jumlah']; } ?>
-<a class="nav-link <?php echo $page == 'pesan' ? 'active' : ''; ?>" href="pesan-pengaduan.php"><i class="ti ti-message-2 me-2"></i><span class="nav-link-title">Perlu Ditanggapi</span><?php if ($pendingQueue > 0) { ?><span class="badge bg-danger ms-auto"><?php echo $pendingQueue; ?></span><?php } ?></a>
+<a class="nav-link <?php echo $page == 'pesan' ? 'active' : ''; ?>" href="pesan-pengaduan.php"><i class="ti ti-message-2 me-2"></i><span class="nav-link-title">Perlu Ditanggapi</span><?php if ($pendingQueue > 0) { ?><span class="badge bg-danger text-white ms-auto"><?php echo $pendingQueue; ?></span><?php } ?></a>
 <a class="nav-link <?php echo $page == 'pengaduan' ? 'active' : ''; ?>" href="daftar-pengaduan.php"><i class="ti ti-file-description me-2"></i><span class="nav-link-title">Semua Pengaduan</span></a>
 <div class="sidebar-section-label">Pengguna</div>
 <a class="nav-link <?php echo $page == 'masyarakat' ? 'active' : ''; ?>" href="daftar-masyarakat.php"><i class="ti ti-users me-2"></i><span class="nav-link-title">Masyarakat</span></a>
