@@ -149,5 +149,6 @@ $page_title = isset($page_title) ? $page_title : 'SambatPasien';
       dl.row dt, dl.row dd { margin-bottom: .5rem; }
     }
   </style>
+  <?php include __DIR__ . '/ui.php'; ?>
 </head>
 <body>

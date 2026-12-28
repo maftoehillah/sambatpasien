@@ -1,0 +1,16 @@
+main{animation:ui-fade .25s ease-out}@keyframes ui-fade{from{opacity:0}}
+.btn,.form-control,.ts-control,.nav-link,.card,.dropdown-item{transition:background-color .15s,border-color .15s,box-shadow .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+:focus-visible{outline:2px solid #087f5b;outline-offset:2px}
+.form-control:focus,.ts-wrapper.focus .ts-control{border-color:#087f5b;box-shadow:0 0 0 3px rgba(8,127,91,.18)}
+.dropdown-menu.show,.ts-dropdown,.alert{animation:ui-in .18s ease-out}
+@keyframes ui-in{from{opacity:0;transform:translateY(-6px)}}
+.ts-dropdown .active{background:#e6f5ef;color:#06553d}
+.dt-length .ts-wrapper{display:inline-block;width:5.5rem}
+.flatpickr-day.selected{background:#087f5b;border-color:#087f5b}
+.ui-file{position:relative;border:2px dashed #b8c4d4;border-radius:.6rem;padding:1.1rem;text-align:center;color:#52606d}
+.ui-file:hover,.ui-file:focus-within{border-color:#087f5b;background:#f1faf6}
+.ui-file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.ui-error{color:#b42318;font-size:.875rem;margin-top:.25rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ts-control{cursor:pointer}

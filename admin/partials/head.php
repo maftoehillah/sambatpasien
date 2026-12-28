@@ -150,5 +150,6 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
       .detail-list dt:first-child { margin-top: 0; }
     }
   </style>
+  <?php include __DIR__ . '/../../partials/ui.php'; ?>
 </head>
 <body>

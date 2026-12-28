@@ -43,5 +43,6 @@ $page_title = isset($page_title) ? $page_title : 'Login';
     }
     .form-control:focus, .btn:focus-visible, a:focus-visible { outline: 3px solid rgba(15, 118, 110, .3); outline-offset: 2px; }
   </style>
+  <?php include __DIR__ . '/ui.php'; ?>
 </head>
 <body>

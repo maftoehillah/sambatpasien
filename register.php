@@ -40,6 +40,6 @@ include 'partials/login-head.php';
   </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/js/tabler.min.js"></script>
-<script>document.querySelectorAll('[data-password-toggle]').forEach(function(button){button.addEventListener('click',function(){var input=document.getElementById(button.getAttribute('data-password-toggle'));var icon=button.querySelector('i');input.type=input.type==='password'?'text':'password';icon.className=input.type==='password'?'ti ti-eye':'ti ti-eye-off';button.setAttribute('aria-label',input.type==='password'?'Tampilkan kata sandi':'Sembunyikan kata sandi');});});document.querySelector('form').addEventListener('submit',function(){var button=document.getElementById('register-submit');button.disabled=true;button.innerHTML='<i class="ti ti-loader-2 me-2"></i>Mendaftarkan...';});</script>
+<script>document.querySelectorAll('[data-password-toggle]').forEach(function(button){button.addEventListener('click',function(){var input=document.getElementById(button.getAttribute('data-password-toggle'));var icon=button.querySelector('i');input.type=input.type==='password'?'text':'password';icon.className=input.type==='password'?'ti ti-eye':'ti ti-eye-off';button.setAttribute('aria-label',input.type==='password'?'Tampilkan kata sandi':'Sembunyikan kata sandi');});});</script>
 </body>
 </html>
