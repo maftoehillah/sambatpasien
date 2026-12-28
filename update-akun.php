@@ -23,5 +23,6 @@ if ($pass1 === '') {
 }
 $ok = mysqli_stmt_execute($stmt);
 mysqli_stmt_close($stmt);
+if ($ok) { $_SESSION['nama'] = $nama; }
 header('Location:ubah-akun.php?pesan=' . ($ok ? 'sukses' : 'gagal'));
 exit;

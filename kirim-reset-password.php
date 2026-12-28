@@ -14,9 +14,8 @@ mysqli_stmt_close($stmt);
 if ($user) {
   $token = bin2hex(random_bytes(32));
   $hash = hash('sha256', $token);
-  $expires = date('Y-m-d H:i:s', time() + 3600);
-  $insert = mysqli_prepare($koneksi, 'INSERT INTO tbl_password_reset (email, token_hash, expires_at) VALUES (?, ?, ?)');
-  mysqli_stmt_bind_param($insert, 'sss', $email, $hash, $expires);
+  $insert = mysqli_prepare($koneksi, 'INSERT INTO tbl_password_reset (email, token_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 1 HOUR))');
+  mysqli_stmt_bind_param($insert, 'ss', $email, $hash);
   mysqli_stmt_execute($insert);
   mysqli_stmt_close($insert);
   $link = rtrim(getenv('APP_URL') ?: 'http://localhost/sambatpasien', '/') . '/reset-password.php?token=' . urlencode($token);

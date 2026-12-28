@@ -77,3 +77,6 @@ ALTER TABLE tbl_notifikasi
   ADD CONSTRAINT fk_notifikasi_pengaduan FOREIGN KEY (id_pengaduan) REFERENCES tbl_pengaduan (id_pengaduan) ON DELETE CASCADE;
 ALTER TABLE tbl_password_reset
   ADD CONSTRAINT fk_reset_email FOREIGN KEY (email) REFERENCES tbl_masyarakat (email) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- 5. Status diperbarui oleh aplikasi, trigger tidak dipakai
+DROP TRIGGER IF EXISTS update_balasan;

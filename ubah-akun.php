@@ -1,5 +1,5 @@
 <?php
-session_start(); if(empty($_SESSION['email'])) header("location:login.php?pesan=no");
+session_start(); if(empty($_SESSION['email'])) { header("location:login.php?pesan=no"); exit; }
 $page='Ubah'; $page_title='Ubah Akun'; $base_path=''; include 'koneksi.php';
 $idm=$_SESSION['id_masyarakat']; $data=mysqli_query($koneksi,"select * from tbl_masyarakat where id_masyarakat='$idm'"); $row=mysqli_fetch_array($data);
 include 'partials/head.php'; include 'partials/navbar.php';

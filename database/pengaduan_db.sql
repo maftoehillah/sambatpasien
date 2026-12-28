@@ -111,9 +111,9 @@ CREATE TABLE `tbl_petugas` (
 --
 
 INSERT INTO `tbl_petugas` (`id_petugas`, `nama`, `email`, `telepon`, `password`, `level`) VALUES
-(1, 'Admin Demo', 'admin@gmail.com', '080000000001', '21232f297a57a5a743894a0e4a801fc3', 'Admin'),
-(2, 'Petugas Demo', 'petugas@gmail.com', '080000000002', 'afb91ef692fd08c445e8cb1bab2ccf9c', 'Petugas'),
-(3, 'Petugas Demo 2', 'petugas2@gmail.com', '080000000003', 'afb91ef692fd08c445e8cb1bab2ccf9c', 'Petugas');
+(1, 'Admin Demo', 'admin@gmail.com', '080000000001', '$2y$10$z9FjZMN9cqJysNFdm62xTe.et7gxIhwr3zKjHI.Fn6Y2ORhgJPt.G', 'Admin'),
+(2, 'Petugas Demo', 'petugas@gmail.com', '080000000002', '$2y$10$7Ndp1SGhX7aSo7nrKqcKF.mIUtKT0xZH1cLLHyuYnQK.ElHMCrAN.', 'Petugas'),
+(3, 'Petugas Demo 2', 'petugas2@gmail.com', '080000000003', '$2y$10$7Ndp1SGhX7aSo7nrKqcKF.mIUtKT0xZH1cLLHyuYnQK.ElHMCrAN.', 'Petugas');
 
 -- --------------------------------------------------------
 
@@ -136,16 +136,6 @@ CREATE TABLE `tbl_tanggapan` (
 
 INSERT INTO `tbl_tanggapan` (`id_tanggapan`, `tgl_balas_tanggapan`, `status_tanggapan`, `isi_tanggapan`, `id_petugas`, `id_pengaduan`) VALUES
 (6, '2021-04-03', 'Selesai', 'Sudah disampaikan kepada pihak terkait', 2, 46);
-
---
--- Trigger `tbl_tanggapan`
---
-DELIMITER $$
-CREATE TRIGGER `update_balasan` AFTER INSERT ON `tbl_tanggapan` FOR EACH ROW UPDATE tbl_pengaduan SET
-balasan_pengaduan = NEW.status_tanggapan
-WHERE id_pengaduan = NEW.id_pengaduan
-$$
-DELIMITER ;
 
 --
 -- Indexes for dumped tables

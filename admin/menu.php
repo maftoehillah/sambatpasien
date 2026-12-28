@@ -12,6 +12,4 @@
 <?php if ($_SESSION['level'] == 'Admin') { ?>
   <a class="nav-link <?php echo $page == 'petugas' ? 'active' : ''; ?>" href="daftar-petugas.php"><i class="ti ti-user-shield me-2"></i><span class="nav-link-title">Petugas</span></a>
 <?php } ?>
-<?php if ($_SESSION['level'] == 'Petugas') { ?>
   <a class="nav-link <?php echo $page == 'Ubah' ? 'active' : ''; ?>" href="ubah-akun.php"><i class="ti ti-user-edit me-2"></i><span class="nav-link-title">Ubah Akun</span></a>
-<?php } ?>

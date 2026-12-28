@@ -1,4 +1,5 @@
 <?php 
+date_default_timezone_set('Asia/Jakarta');
 // Kegagalan query dikembalikan sebagai false (sama di PHP 7.4 dan 8.x)
 mysqli_report(MYSQLI_REPORT_OFF);
 $koneksi = mysqli_connect("localhost","root","","pengaduan_db");
