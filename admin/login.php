@@ -23,6 +23,7 @@ include __DIR__ . '/../partials/login-head.php';
                 <i class="ti ti-alert-circle me-2"></i>
                 <?php
                 if ($_GET['pesan'] == 'gagal') echo 'Email dan kata sandi tidak sesuai.';
+                elseif ($_GET['pesan'] == 'batas') echo 'Terlalu banyak percobaan login. Coba lagi dalam 15 menit.';
                 elseif ($_GET['pesan'] == 'nothing') echo 'Email belum terdaftar.';
                 elseif ($_GET['pesan'] == 'daftar') echo 'Anda tidak punya akses. Silakan login dulu.';
                 ?>

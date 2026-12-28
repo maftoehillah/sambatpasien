@@ -10,6 +10,11 @@ $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 
 
+if (!batas_login($email)) {
+  header('location:login.php?pesan=batas');
+  exit;
+}
+
 // menyeleksi data user dengan username dan password yang sesuai
 $stmt = mysqli_prepare($koneksi, 'SELECT * FROM tbl_petugas WHERE email = ? LIMIT 1');
 mysqli_stmt_bind_param($stmt, 's', $email);
@@ -34,6 +39,7 @@ if($cek > 0){
     mysqli_stmt_execute($upgrade);
     mysqli_stmt_close($upgrade);
   }
+  batas_login($email, true);
   session_regenerate_id(true);
 
 	// cek jika petugas login sebagai admin

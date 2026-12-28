@@ -20,6 +20,7 @@ include 'partials/login-head.php';
                 <?php echo $_GET['pesan'] == 'gagal' ? 'Email atau kata sandi salah.' : 'Anda harus login dulu.'; ?>
               </div>
             <?php } ?>
+            <?php if (isset($_GET['pesan']) && $_GET['pesan'] === 'batas') { ?><div class="alert alert-danger" role="alert">Terlalu banyak percobaan login. Coba lagi dalam 15 menit.</div><?php } ?>
             <?php if (isset($_GET['pesan']) && $_GET['pesan'] === 'reset') { ?><div class="alert alert-success" role="alert">Kata sandi berhasil diubah. Silakan login.</div><?php } ?>
             <?php if (isset($_GET['pesan']) && $_GET['pesan'] === 'terdaftar') { ?><div class="alert alert-success" role="alert">Pendaftaran berhasil. Silakan login.</div><?php } ?>
             <form action="cek-login.php" method="post">

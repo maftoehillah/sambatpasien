@@ -9,6 +9,11 @@ include 'koneksi.php';
 $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
  
+if (!batas_login($email)) {
+  header('location:login.php?pesan=batas');
+  exit;
+}
+
 // menyeleksi data admin dengan username dan password yang sesuai
 $stmt = mysqli_prepare($koneksi, 'SELECT * FROM tbl_masyarakat WHERE email = ? LIMIT 1');
 mysqli_stmt_bind_param($stmt, 's', $email);
@@ -26,6 +31,7 @@ if($valid){
     mysqli_stmt_execute($upgrade);
     mysqli_stmt_close($upgrade);
   }
+  batas_login($email, true);
   session_regenerate_id(true);
 	$_SESSION['email'] = $see['email'];
 	$_SESSION['nama'] = $see['nama'];

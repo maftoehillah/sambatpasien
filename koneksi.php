@@ -120,6 +120,30 @@ function hapus_bukti($nama){
 	}
 }
 
+// Maksimal 5 percobaan login per email dan alamat IP dalam 15 menit
+function batas_login($email, $reset = false){
+	$file = sys_get_temp_dir() . '/sp_login_' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . strtolower($email));
+	if ($reset) {
+		@unlink($file);
+		return true;
+	}
+	$fp = @fopen($file, 'c+');
+	if (!$fp) {
+		return true;
+	}
+	flock($fp, LOCK_EX);
+	[$jumlah, $mulai] = json_decode(stream_get_contents($fp), true) ?: [0, time()];
+	if (time() - $mulai >= 900) {
+		[$jumlah, $mulai] = [0, time()];
+	}
+	$jumlah++;
+	ftruncate($fp, 0);
+	rewind($fp);
+	fwrite($fp, json_encode([$jumlah, $mulai]));
+	fclose($fp);
+	return $jumlah <= 5;
+}
+
 function buat_nomor_tiket(){
 	return 'SP-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
 }

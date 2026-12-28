@@ -30,11 +30,13 @@ Dibangun dengan PHP native + MySQL/MariaDB, dengan tampilan memakai [Tabler](htt
 - Halaman **Perlu Ditanggapi** dengan penanda jumlah antrean
 - Daftar semua pengaduan, detail, balasan, dan hapus
 - Kelola data masyarakat dan petugas (khusus admin untuk petugas)
+- Admin dapat menambah akun petugas baru
 - Cetak daftar pengaduan, masyarakat, dan petugas
 
 **Keamanan**
 - Password disimpan dengan `password_hash`; hash MD5 lama otomatis diperbarui saat login
 - Proteksi CSRF pada form
+- Login dibatasi 5 percobaan per email dan alamat IP dalam 15 menit
 - Output di-escape untuk mencegah XSS
 - Validasi tipe dan ukuran file unggahan, nama file diacak
 
