@@ -95,6 +95,31 @@ function id_kategori($nama){
 	return $row ? (int)$row['id_kategori'] : null;
 }
 
+// Nama file foto bukti, dicari sebelum barisnya dihapus
+function daftar_bukti($kolom, $id){
+	global $koneksi;
+	$kolom = $kolom === 'id_masyarakat' ? 'id_masyarakat' : 'id_pengaduan';
+	$hasil = mysqli_query($koneksi, "SELECT bukti_pengaduan FROM tbl_pengaduan WHERE $kolom = " . (int)$id);
+	return $hasil ? array_column(mysqli_fetch_all($hasil, MYSQLI_ASSOC), 'bukti_pengaduan') : [];
+}
+
+// Hapus file hanya jika sudah tidak dipakai laporan mana pun
+function hapus_bukti($nama){
+	global $koneksi;
+	if (!$nama) {
+		return;
+	}
+	$stmt = mysqli_prepare($koneksi, 'SELECT 1 FROM tbl_pengaduan WHERE bukti_pengaduan = ? LIMIT 1');
+	mysqli_stmt_bind_param($stmt, 's', $nama);
+	$cek = mysqli_stmt_execute($stmt);
+	$dipakai = !$cek || mysqli_num_rows(mysqli_stmt_get_result($stmt)) > 0;
+	mysqli_stmt_close($stmt);
+	$file = __DIR__ . '/buktifoto/' . basename($nama);
+	if (!$dipakai && is_file($file)) {
+		@unlink($file);
+	}
+}
+
 function buat_nomor_tiket(){
 	return 'SP-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
 }

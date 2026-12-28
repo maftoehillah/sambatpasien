@@ -60,6 +60,7 @@ if(isset($_POST['send']) && $IdMasyarakat > 0 && csrf_valid($_POST['csrf_token']
          exit;
       } 
       else {
+         hapus_bukti($bukti);
          header('Location:create-pengaduan.php?pesan=gagal');
          exit;
       }

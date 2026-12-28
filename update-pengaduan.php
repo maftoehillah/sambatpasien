@@ -46,5 +46,8 @@ $stmt = mysqli_prepare($koneksi, 'UPDATE tbl_pengaduan SET subjek_pengaduan = ?,
 mysqli_stmt_bind_param($stmt, 'sissssii', $subjek, $kategori, $poli, $tanggalKejadian, $isi, $filename, $id, $idm);
 $ok = mysqli_stmt_execute($stmt);
 mysqli_stmt_close($stmt);
+if ($uploaded !== null) {
+  hapus_bukti($ok ? $existing['bukti_pengaduan'] : $uploaded);
+}
 header('Location:daftar-pengaduan.php?pesan=' . ($ok ? 'sukses' : 'gagal'));
 exit;

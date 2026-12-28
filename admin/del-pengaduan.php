@@ -10,9 +10,11 @@ if ($id < 1) {
   header('Location:daftar-pengaduan.php?pesan=gagal');
   exit;
 }
+$bukti = daftar_bukti('id_pengaduan', $id);
 $stmt = mysqli_prepare($koneksi, 'DELETE FROM tbl_pengaduan WHERE id_pengaduan = ?');
 mysqli_stmt_bind_param($stmt, 'i', $id);
 $ok = mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) === 1;
 mysqli_stmt_close($stmt);
+if ($ok) { array_map('hapus_bukti', $bukti); }
 header('Location:daftar-pengaduan.php?pesan=' . ($ok ? 'hapus' : 'gagal'));
 exit;
