@@ -88,3 +88,5 @@ a[href*="notifikasi=1"] .badge{position:static!important;transform:none!importan
 /* Menu aksi tidak boleh terpotong tabel atau tertimpa tombol baris lain */
 .table-app tr>:last-child{z-index:1}
 .table-app tr>:last-child:has(.dropdown-menu.show){z-index:20}
+/* kotak cari: garis fokus di dalam input agar tidak terpotong .table-responsive */
+.dt-container .dt-search input:focus,.dt-container .dt-search input:focus-visible{outline:0;border-color:#0f766e;box-shadow:inset 0 0 0 1px #0f766e}
