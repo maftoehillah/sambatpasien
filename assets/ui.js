@@ -56,7 +56,11 @@
       if (!c.classList.contains('dt-empty')) c.dataset.label = heads[i] || '';
     }));
     label();
-    t.classList.add('ui-cards');
+    // Daftar pasien cukup ramping: tetap tabel mulai 768px
+    const sempit = matchMedia('(max-width:767.98px)'), pasien = t.id === 'tabel-pengaduan';
+    const mode = () => t.classList.toggle('ui-cards', !pasien || sempit.matches);
+    sempit.addEventListener('change', mode);
+    mode();
     new MutationObserver(label).observe(t.tBodies[0], { childList: true });
   });
 })();

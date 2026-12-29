@@ -42,8 +42,6 @@ $page_title = isset($page_title) ? $page_title : 'SambatPasien';
     .table-app td .btn-list { flex-wrap: nowrap; }
     .table-app td a:not(.btn) { color: #0f766e; font-weight: 600; text-decoration: none; }
     .table-app td a:not(.btn):hover { text-decoration: underline; }
-    .table-pengaduan th:nth-child(2), .table-pengaduan td:nth-child(2) { min-width: 14rem; }
-    .table-pengaduan th:nth-child(3), .table-pengaduan td:nth-child(3) { white-space: nowrap; }
     .dataTable-top, .dt-layout-row:first-child { margin-bottom: 1rem; }
     .dataTable-bottom, .dt-layout-row:last-child { margin-top: 1rem; }
     .dataTable-input, .dt-search input, .dt-length select { border: 1px solid #cbd5e1; border-radius: .375rem; min-height: 2.25rem; padding: .375rem .625rem; }

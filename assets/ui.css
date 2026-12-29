@@ -66,3 +66,17 @@ table.table-app th.dt-type-numeric .dt-column-header{flex-direction:row!importan
 .status-track-step.current::before{background:#fff}
 @media (max-width:575.98px){.col-sm-6:has(>.dashboard-card){width:50%}
 .table.ui-cards td .btn-list{flex-direction:row!important;flex-wrap:wrap!important;gap:.5rem}}
+/* daftar pengaduan pasien */
+#tabel-pengaduan th:first-child,#tabel-pengaduan td:first-child{display:none!important}
+.public-list-card .table-responsive{border:0}
+.public-list-card .dt-search{float:none;text-align:left}
+.public-list-card .dt-search input{width:min(20rem,100%);margin-left:.5rem}
+#tabel-pengaduan:not(.ui-cards){min-width:0!important;width:100%!important}
+#tabel-pengaduan:not(.ui-cards) td:nth-child(5),#tabel-pengaduan:not(.ui-cards) code{white-space:nowrap!important}
+@media (min-width:768px) and (max-width:991.98px){#tabel-pengaduan th:nth-child(4),#tabel-pengaduan td:nth-child(4){display:none!important}}
+#tabel-pengaduan colgroup{display:none}
+.public-list-card .dt-layout-cell{justify-content:flex-start!important;text-align:left!important;margin-left:0!important}
+.public-list-card .dt-search{display:flex;align-items:center}
+/* menu atas tetap satu baris di layar sedang */
+.public-menu .nav-link{white-space:nowrap}
+@media (min-width:768px) and (max-width:991.98px){.public-menu .user-greeting{display:none!important}.public-menu .nav-link{font-size:.85rem!important;padding-left:.45rem!important;padding-right:.45rem!important}}
