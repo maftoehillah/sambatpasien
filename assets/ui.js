@@ -1,8 +1,17 @@
 (function () {
   const all = (s) => document.querySelectorAll(s);
   // Kalender dan dropdown seragam, bukan bawaan browser
-  if (window.flatpickr) all('input[type=date]').forEach((i) => flatpickr(i, { locale: 'id', altInput: true, altFormat: 'j F Y', dateFormat: 'Y-m-d', maxDate: i.max || null, disableMobile: true }));
+  if (window.flatpickr) all('input[type=date]').forEach((i) => flatpickr(i, { locale: 'id', altInput: true, altFormat: 'j F Y', dateFormat: 'Y-m-d', maxDate: i.max || null, disableMobile: true, monthSelectorType: 'static' }));
   if (window.TomSelect) all('select.form-select, .dt-length select').forEach((s) => new TomSelect(s, { controlInput: null, allowEmptyOption: true }));
+  // Tombol lihat kata sandi untuk kolom yang belum punya
+  all('input[type=password]').forEach((i) => {
+    if (i.closest('.input-group')) return;
+    const g = document.createElement('div'), b = document.createElement('button');
+    g.className = 'input-group input-group-flat';
+    b.type = 'button'; b.className = 'btn'; b.setAttribute('aria-label', 'Tampilkan kata sandi'); b.innerHTML = '<i class="ti ti-eye"></i>';
+    b.addEventListener('click', () => { i.type = i.type === 'password' ? 'text' : 'password'; });
+    i.before(g); g.append(i, b);
+  });
   all('input[type=file]').forEach((input) => {
     const box = document.createElement('div'), text = document.createElement('span');
     const hint = 'Klik atau seret foto ke sini';

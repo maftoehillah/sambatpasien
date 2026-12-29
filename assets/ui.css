@@ -57,3 +57,12 @@
 @media (min-width:576px) and (max-width:1199.98px){.ui-cards tbody{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.75rem}.ui-cards tr{margin:0}}
 .ts-dropdown{background:#fff;color:#172b4d}
 @media (max-width:767.98px){#public-nav{position:absolute;top:100%;left:0;right:0;z-index:1030;background:#fff;padding:.5rem 1rem;box-shadow:0 8px 16px rgba(0,0,0,.14)}}
+/* judul kartu dan keterangannya */
+.card-header:not(.d-flex){flex-direction:column;align-items:flex-start;gap:.2rem}
+.card-header .card-title{margin-right:0}
+/* kolom angka rata kiri seperti kolom lain */
+table.table-app th.dt-type-numeric,table.table-app td.dt-type-numeric{text-align:left!important}
+table.table-app th.dt-type-numeric .dt-column-header{flex-direction:row!important}
+.status-track-step.current::before{background:#fff}
+@media (max-width:575.98px){.col-sm-6:has(>.dashboard-card){width:50%}
+.table.ui-cards td .btn-list{flex-direction:row!important;flex-wrap:wrap!important;gap:.5rem}}
