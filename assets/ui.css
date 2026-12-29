@@ -2,7 +2,8 @@
 .btn:active{transform:scale(.97)}
 :focus-visible{outline:2px solid #0f766e;outline-offset:2px}
 .form-control:focus,.ts-wrapper.focus .ts-control{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.18)}
-.dropdown-menu.show,.ts-dropdown,.alert{animation:ui-in .18s ease-out}
+.alert{animation:ui-in .18s ease-out}
+.dropdown-menu.show,.ts-dropdown{animation:ui-fade .1s ease-out}
 @keyframes ui-in{from{opacity:0;transform:translateY(-6px)}}
 .ts-dropdown .active{background:#e6f5ef;color:#06553d}
 .dt-length .ts-wrapper{display:inline-block;width:5.5rem}
