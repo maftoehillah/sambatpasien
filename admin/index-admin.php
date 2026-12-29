@@ -13,13 +13,11 @@ include __DIR__ . '/partials/sidebar.php';
 include __DIR__ . '/partials/navbar.php';
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <div><div class="page-kicker">Ringkasan layanan</div><h1 class="page-heading mb-1">Dashboard Admin</h1><div class="text-secondary">Pantau laporan masuk dan kelola pengguna dari satu tempat.</div></div>
+  <div><h1 class="page-heading mb-1">Dashboard Admin</h1><div class="text-secondary">Pantau laporan masuk dan kelola pengguna dari satu tempat.</div></div>
   <span class="badge bg-teal-lt text-teal"><i class="ti ti-shield-check me-1"></i>Administrator</span>
 </div>
-<div class="alert welcome-panel mb-4" role="alert"><div class="d-flex align-items-center gap-3"><i class="ti ti-shield-check fs-1"></i><div><div class="fw-bold fs-3">Selamat datang, <?php echo e($_SESSION['nama'] ?? 'Administrator'); ?>.</div><div class="text-secondary">Berikut pekerjaan layanan yang perlu dipantau hari ini.</div></div></div></div>
 <div class="row g-3 mb-4 dashboard-tools">
-  <div class="col-lg-8"><div class="card action-card"><div class="card-body d-flex align-items-center gap-3"><div class="avatar avatar-lg bg-teal-lt"><i class="ti ti-inbox fs-2"></i></div><div class="flex-fill"><div class="section-title">Mulai dari antrean</div><div class="text-secondary">Tanggapi laporan yang belum mendapat jawaban, lalu pantau perkembangannya.</div></div><a class="btn btn-primary d-none d-sm-inline-flex flex-shrink-0" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right ms-2"></i></a></div></div></div>
-  <div class="col-lg-4"><div class="card"><div class="card-body"><div class="section-title mb-3">Buka data</div><div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-primary" href="daftar-pengaduan.php"><i class="ti ti-file-description me-1"></i>Pengaduan</a><a class="btn btn-sm btn-outline-primary" href="daftar-masyarakat.php"><i class="ti ti-users me-1"></i>Masyarakat</a><a class="btn btn-sm btn-outline-primary" href="daftar-petugas.php"><i class="ti ti-user-shield me-1"></i>Petugas</a></div></div></div></div>
+  <div class="col-12"><div class="card action-card"><div class="card-body d-flex flex-wrap align-items-center gap-3"><div class="avatar avatar-lg bg-teal-lt"><i class="ti ti-inbox fs-2"></i></div><div class="flex-fill"><div class="section-title">Mulai dari antrean</div><div class="text-secondary">Tanggapi laporan yang belum mendapat jawaban, lalu pantau perkembangannya.</div></div><a class="btn btn-primary flex-shrink-0" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right ms-2"></i></a></div></div></div>
 </div>
 <div class="row row-deck row-cards">
   <?php

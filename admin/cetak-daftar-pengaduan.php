@@ -21,14 +21,14 @@ $html = '<!doctype html><html><head><meta charset="utf-8"><style>
 @page { margin: 1.35cm 1.25cm 1.45cm; }
 * { box-sizing: border-box; }
 body { font-family: DejaVu Sans, sans-serif; color: #263238; font-size: 9px; margin: 0; }
-.brand { color: #087f5b; font-size: 18px; font-weight: bold; letter-spacing: .4px; }
+.brand { color: #0f766e; font-size: 18px; font-weight: bold; letter-spacing: .4px; }
 .subtitle { color: #607d8b; font-size: 9px; margin-top: 3px; }
-.topline { border-bottom: 3px solid #087f5b; padding-bottom: 10px; margin-bottom: 16px; }
+.topline { border-bottom: 3px solid #0f766e; padding-bottom: 10px; margin-bottom: 16px; }
 .meta { color: #607d8b; font-size: 8px; text-align: right; }
 h1 { color: #172b4d; font-size: 17px; margin: 0 0 4px; }
-.summary { background: #eef8f4; border-left: 4px solid #087f5b; padding: 8px 10px; margin-bottom: 14px; color: #38505a; }
+.summary { background: #eef8f4; border-left: 4px solid #0f766e; padding: 8px 10px; margin-bottom: 14px; color: #38505a; }
 table { border-collapse: collapse; width: 100%; }
-th { background: #087f5b; color: #fff; font-size: 8px; padding: 8px 6px; text-align: left; text-transform: uppercase; }
+th { background: #0f766e; color: #fff; font-size: 8px; padding: 8px 6px; text-align: left; text-transform: uppercase; }
 td { border-bottom: 1px solid #dbe4e7; padding: 8px 6px; vertical-align: top; }
 tr:nth-child(even) td { background: #f7faf9; }
 .center { text-align: center; }

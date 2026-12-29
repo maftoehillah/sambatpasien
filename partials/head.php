@@ -15,7 +15,7 @@ $page_title = isset($page_title) ? $page_title : 'SambatPasien';
   <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
   <style>@font-face { font-family: "Nunito"; src: url("<?php echo $base_path; ?>font/Nunito-Regular.ttf") format("truetype"); font-display: swap; }</style>
   <style>
-    :root { --tblr-primary: #087f5b; --tblr-primary-rgb: 8, 127, 91; --app-ink: #172b4d; --app-muted: #52606d; --app-line: #d8dee8; --app-surface: #ffffff; }
+    :root { --tblr-primary: #0f766e; --tblr-primary-rgb: 15, 118, 110; --app-ink: #172b4d; --app-muted: #52606d; --app-line: #d8dee8; --app-surface: #ffffff; }
     html, body { min-height: 100%; }
     body { background: #f4f6f9; color: #293241; display: flex; flex-direction: column; font-family: "Nunito", "Segoe UI", Arial, sans-serif; font-size: 1rem; line-height: 1.55; }
     main.container-xl { width: 100%; flex: 1 0 auto; }
@@ -77,7 +77,7 @@ $page_title = isset($page_title) ? $page_title : 'SambatPasien';
       .page-actions { width: 100%; }
       .page-actions .btn { flex: 1 1 auto; }
     }
-    .navbar-brand { color: #087f5b; font-weight: 900; font-size: 1.2rem; }
+    .navbar-brand { color: #0f766e; font-weight: 900; font-size: 1.2rem; }
     .navbar.navbar-expand-md { min-height: 4.25rem; box-shadow: 0 2px 8px rgba(31,45,61,.06); }
     .navbar-nav .nav-link { font-size: .98rem; font-weight: 700; padding: .7rem .8rem; }
     .navbar-brand:hover { color: #115e59; }
@@ -89,7 +89,7 @@ $page_title = isset($page_title) ? $page_title : 'SambatPasien';
     .dashboard-card .h1 { color: var(--app-ink); font-size: 2.5rem; font-weight: 800; letter-spacing: -.04em; }
     .dashboard-card .small { color: #0f766e; font-weight: 700; text-decoration: none; }
     .dashboard-card .small:hover { text-decoration: underline; }
-    .page-kicker { color: #087f5b; font-size: .8rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .page-kicker { color: #0f766e; font-size: .8rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
     .page-heading { color: var(--app-ink); font-size: clamp(1.5rem, 2.5vw, 2rem); letter-spacing: -.035em; }
     .welcome-panel { background: linear-gradient(115deg, #0f766e, #115e59); border: 0; color: #fff; box-shadow: 0 10px 24px rgba(15, 118, 110, .16); }
     .welcome-panel .text-secondary { color: rgba(255,255,255,.76) !important; }
@@ -111,7 +111,7 @@ $page_title = isset($page_title) ? $page_title : 'SambatPasien';
     .login-brand { color: #0f766e; font-size: 1.5rem; font-weight: 700; }
     .form-control:focus, .form-select:focus, .btn:focus-visible, a:focus-visible { outline: 3px solid rgba(15, 118, 110, .3); outline-offset: 2px; }
     .icon-stat { color: #0f766e; font-size: 2rem; }
-    .public-menu .nav-link.active { color: #087f5b; background: #e6f7f1; border-radius: .5rem; }
+    .public-menu .nav-link.active { color: #0f766e; background: #e6f7f1; border-radius: .5rem; }
     .user-greeting { color: #52606d; border-left: 1px solid #d8dee8; margin-left: .35rem; padding-left: 1rem !important; }
     .next-steps .card-header { background: #f7faf9; border-bottom-color: #d8e9e2; padding: 1rem 1.5rem; }
     .public-list-card .card-header { background: #f7faf9; border-bottom-color: #d8e9e2; padding: 1rem 1.5rem; }

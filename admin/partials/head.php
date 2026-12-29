@@ -15,13 +15,13 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
   <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
   <style>@font-face { font-family: "Nunito"; src: url("<?php echo $base_path; ?>font/Nunito-Regular.ttf") format("truetype"); font-display: swap; }</style>
   <style>
-    :root { --tblr-primary: #087f5b; --tblr-primary-rgb: 8, 127, 91; --app-ink: #172b4d; --app-line: #d8dee8; }
+    :root { --tblr-primary: #0f766e; --tblr-primary-rgb: 15, 118, 110; --app-ink: #172b4d; --app-line: #d8dee8; }
     html, body { min-height: 100%; }
     body { background: #f4f6f9; color: #293241; font-family: "Nunito", "Segoe UI", Arial, sans-serif; font-size: 1rem; line-height: 1.55; }
     .d-flex.min-vh-100 > .flex-fill { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
     .d-flex.min-vh-100 > .flex-fill > main { flex: 1 0 auto; }
     .d-flex.min-vh-100 > .flex-fill > footer { flex: 0 0 auto; }
-    .admin-sidebar { background: #087f5b; color: #e7fff5; min-height: 100vh; }
+    .admin-sidebar { background: #0f766e; color: #e7fff5; min-height: 100vh; }
     .d-flex > aside.admin-sidebar { position: relative; inset: auto; width: 17.5rem; min-width: 17.5rem; flex: 0 0 17.5rem; box-shadow: 3px 0 12px rgba(31,45,61,.12); }
     .admin-sidebar .navbar-brand, .admin-sidebar .nav-link { color: #dffcf8; }
     .admin-sidebar .navbar-brand,
@@ -94,7 +94,7 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
     .timeline-item.pending::before { background: #fff; box-shadow: 0 0 0 2px #cbd5e1; }
     .timeline-item .timeline-title { color: var(--app-ink); font-weight: 800; }
     @media (max-width: 767.98px) { .dashboard-list .list-group-item { padding: .85rem 0; } .timeline { margin-left: .25rem; } }
-    .page-kicker { color: #087f5b; font-size: .8rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .page-kicker { color: #0f766e; font-size: .8rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
     .page-heading { color: var(--app-ink); font-size: clamp(1.5rem, 2.5vw, 2rem); letter-spacing: -.035em; }
     .welcome-panel { background: linear-gradient(115deg, #0f766e, #115e59); border: 0; color: #fff; box-shadow: 0 10px 24px rgba(15, 118, 110, .16); }
     .welcome-panel .text-secondary { color: rgba(255,255,255,.76) !important; }

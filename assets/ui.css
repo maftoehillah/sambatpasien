@@ -1,25 +1,25 @@
-main{animation:ui-fade .25s ease-out}@keyframes ui-fade{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .btn,.form-control,.ts-control,.nav-link,.card,.dropdown-item{transition:background-color .15s,border-color .15s,box-shadow .15s,transform .1s}
 .btn:active{transform:scale(.97)}
-:focus-visible{outline:2px solid #087f5b;outline-offset:2px}
-.form-control:focus,.ts-wrapper.focus .ts-control{border-color:#087f5b;box-shadow:0 0 0 3px rgba(8,127,91,.18)}
+:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+.form-control:focus,.ts-wrapper.focus .ts-control{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.18)}
 .dropdown-menu.show,.ts-dropdown,.alert{animation:ui-in .18s ease-out}
 @keyframes ui-in{from{opacity:0;transform:translateY(-6px)}}
 .ts-dropdown .active{background:#e6f5ef;color:#06553d}
 .dt-length .ts-wrapper{display:inline-block;width:5.5rem}
-.flatpickr-day.selected{background:#087f5b;border-color:#087f5b}
+.flatpickr-day.selected{background:#0f766e;border-color:#0f766e}
 .ui-file{position:relative;border:2px dashed #b8c4d4;border-radius:.6rem;padding:1.1rem;text-align:center;color:#52606d}
-.ui-file:hover,.ui-file:focus-within{border-color:#087f5b;background:#f1faf6}
+.ui-file:hover,.ui-file:focus-within{border-color:#0f766e;background:#f1faf6}
 .ui-file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
 .ui-error{color:#b42318;font-size:.875rem;margin-top:.25rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ts-control{cursor:pointer}
-@media (min-width:576px){
+@media (min-width:1200px){
 .table-app>:not(caption)>*>*{padding-left:.5rem!important;padding-right:.5rem!important}
 .table-app tr>:last-child{position:sticky;right:0;background:#fff;box-shadow:-6px 0 8px -6px rgba(0,0,0,.2)}
 .table-app thead tr>:last-child{background:#f0f3f7}
 }
-@media (max-width:575.98px){
+@media (max-width:1199.98px){
 .table-responsive:has(.ui-cards){border:0;overflow:visible}
 .table.ui-cards{display:block;min-width:0!important;width:100%!important}
 .ui-cards colgroup,.ui-cards thead{display:none!important}
@@ -29,8 +29,8 @@ main{animation:ui-fade .25s ease-out}@keyframes ui-fade{from{opacity:0}}
 .ui-cards td[data-label]::before{content:attr(data-label)!important;flex:0 0 6rem;color:#52606d;font-size:.8rem;font-weight:700;text-transform:none}
 .ui-cards td[data-label="No"]{display:none!important}
 }
-@media (max-width:575.98px){.ui-cards .btn-list{flex-wrap:wrap!important}}
-@media (min-width:576px) and (max-width:1399.98px){
+@media (max-width:1199.98px){.ui-cards .btn-list{flex-wrap:wrap!important}}
+@media (min-width:1200px) and (max-width:1399.98px){
 .table-app{font-size:.875rem}
 .table-app thead th{white-space:normal!important;letter-spacing:0!important}
 .table-app td:nth-child(2){min-width:0!important}
@@ -41,3 +41,18 @@ main{animation:ui-fade .25s ease-out}@keyframes ui-fade{from{opacity:0}}
 }
 @media (max-width:767.98px){.login-intro{padding:1.25rem!important}.login-intro .login-benefits,.login-intro p,.login-intro>.login-brand{display:none}.login-intro .mt-5{margin-top:0!important}.login-intro h2{margin:0}}
 .login-intro h2{color:#fff!important}
+.ui-ringkas .dt-length,.ui-ringkas .dt-paging{display:none!important}
+.status-track-step small{display:block;font-weight:400;color:#52606d}
+.status-track-step.done:not(:last-child)::after{transform-origin:left;animation:ui-line .3s ease-out both}
+.status-track-step:nth-child(2)::after{animation-delay:.3s!important}
+.status-track-step:nth-child(3)::after{animation-delay:.6s!important}
+@keyframes ui-line{from{transform:scaleX(0)}}
+.ui-check{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ui-check *{stroke-dasharray:1;animation:ui-draw .5s ease-out both}
+.ui-check path{animation-delay:.4s}
+@keyframes ui-draw{from{stroke-dashoffset:1}}
+@media (min-width:1200px) and (max-width:1399.98px){
+.table.table-app{min-width:0!important}
+.table-app>:not(caption)>*>*{white-space:normal!important;padding-left:.3rem!important;padding-right:.3rem!important}
+}
+@media (min-width:576px) and (max-width:1199.98px){.ui-cards tbody{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.75rem}.ui-cards tr{margin:0}}
