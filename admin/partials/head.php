@@ -83,7 +83,7 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
     .dashboard-list a { color: var(--app-ink); text-decoration: none; }
     .dashboard-list a:hover { color: #0f766e; }
     .dashboard-list .ticket { color: #64748b; font-size: .78rem; font-weight: 800; letter-spacing: .04em; }
-    .priority-marker { border-left: 4px solid #f59e0b; padding-left: .75rem; }
+    .priority-marker { border-left: 4px solid #f59e0b; padding-left: .75rem !important; }
     .priority-marker.high { border-left-color: #dc3545; }
     .priority-marker.low { border-left-color: #64748b; }
     .timeline { position: relative; margin-left: .5rem; padding-left: 1.75rem; }
