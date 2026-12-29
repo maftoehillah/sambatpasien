@@ -84,3 +84,6 @@ table.table-app th.dt-type-numeric .dt-column-header{flex-direction:row!importan
 .public-report-item>div{flex:1 1 0;min-width:0}
 .public-report-item>.badge{flex:0 0 auto;white-space:nowrap}
 a[href*="notifikasi=1"] .badge{position:static!important;transform:none!important;margin-left:.4rem}
+/* Menu aksi tidak boleh terpotong tabel atau tertimpa tombol baris lain */
+.table-app tr>:last-child{z-index:1}
+.table-app tr>:last-child:has(.dropdown-menu.show){z-index:20}
