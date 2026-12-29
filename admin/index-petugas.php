@@ -24,7 +24,7 @@ include __DIR__ . '/partials/navbar.php';
   AND NOT EXISTS (SELECT 1 FROM tbl_tanggapan t WHERE t.id_pengaduan = tbl_pengaduan.id_pengaduan)");
   $r = mysqli_fetch_array($pd);
   ?>
-  <div class="col-sm-6 col-xl-3"><div class="card dashboard-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><div><div class="text-secondary">Menunggu tanggapan</div><div class="h1 mb-0"><?php echo $r['jumlah']; ?></div></div><i class="ti ti-message-off icon-stat text-danger"></i></div><a class="small" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right"></i></a></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card dashboard-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><div><div class="text-secondary">Menunggu</div><div class="h1 mb-0"><?php echo $r['jumlah']; ?></div></div><i class="ti ti-message-off icon-stat text-danger"></i></div><a class="small" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right"></i></a></div></div></div>
   <?php
   $tp = mysqli_query($koneksi, "SELECT COUNT(*) AS jumlah FROM tbl_pengaduan");
   $row = mysqli_fetch_array($tp);

@@ -25,7 +25,7 @@ include __DIR__ . '/partials/navbar.php';
   AND NOT EXISTS (SELECT 1 FROM tbl_tanggapan t WHERE t.id_pengaduan = tbl_pengaduan.id_pengaduan)");
   $r = mysqli_fetch_array($pd);
   ?>
-  <div class="col-sm-6 col-xl-3"><div class="card dashboard-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><div><div class="text-secondary">Menunggu tanggapan</div><div class="h1 mb-0"><?php echo $r['jumlah']; ?></div></div><i class="ti ti-message-off icon-stat text-danger"></i></div><a class="small" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right"></i></a></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card dashboard-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><div><div class="text-secondary">Menunggu</div><div class="h1 mb-0"><?php echo $r['jumlah']; ?></div></div><i class="ti ti-message-off icon-stat text-danger"></i></div><a class="small" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right"></i></a></div></div></div>
   <?php
   $tp = mysqli_query($koneksi, "SELECT COUNT(*) AS jumlah FROM tbl_pengaduan");
   $row = mysqli_fetch_array($tp);
@@ -42,5 +42,10 @@ include __DIR__ . '/partials/navbar.php';
   ?>
   <div class="col-sm-6 col-xl-3"><div class="card dashboard-card h-100"><div class="card-body"><div class="d-flex justify-content-between"><div><div class="text-secondary">Total Masyarakat</div><div class="h1 mb-0"><?php echo $row['jumlah']; ?></div></div><i class="ti ti-user icon-stat"></i></div><a class="small" href="daftar-masyarakat.php">Lihat masyarakat <i class="ti ti-arrow-right"></i></a></div></div></div>
 </div>
-<div class="card mt-4"><div class="card-header"><h3 class="card-title">Alur penanganan laporan</h3></div><div class="card-body"><div class="row g-3"><div class="col-md-4"><div class="d-flex gap-3"><span class="status-dot waiting mt-2"></span><div><div class="fw-bold">Menunggu tanggapan</div><div class="small text-secondary">Petugas perlu membuka dan menjawab laporan.</div></div></div></div><div class="col-md-4"><div class="d-flex gap-3"><span class="status-dot progress mt-2"></span><div><div class="fw-bold">Sedang ditangani</div><div class="small text-secondary">Pastikan tindak lanjut tercatat dengan jelas.</div></div></div></div><div class="col-md-4"><div class="d-flex gap-3"><span class="status-dot done mt-2"></span><div><div class="fw-bold">Selesai</div><div class="small text-secondary">Periksa kembali jawaban sebelum laporan ditutup.</div></div></div></div></div></div></div>
+<div class="card mt-4"><div class="card-header"><h3 class="card-title">Paling lama menunggu</h3></div><div class="list-group list-group-flush">
+<?php $lama=mysqli_query($koneksi,"SELECT id_pengaduan,subjek_pengaduan,tgl_pengaduan FROM tbl_pengaduan WHERE balasan_pengaduan='Belum' ORDER BY id_pengaduan ASC LIMIT 5");
+if(!mysqli_num_rows($lama)) echo '<div class="list-group-item text-secondary">Semua laporan sudah ditanggapi.</div>';
+foreach($lama as $l){ $t=strtotime($l['tgl_pengaduan']); $hari=$t?max(0,(int)floor((time()-$t)/86400)):null; ?>
+<a class="list-group-item list-group-item-action d-flex justify-content-between gap-3" href="detail-pengaduan.php?id=<?php echo (int)$l['id_pengaduan']; ?>"><span class="text-truncate"><?php echo e($l['subjek_pengaduan']); ?></span><span class="text-secondary text-nowrap"><?php echo $hari===null?'':($hari?$hari.' hari':'Hari ini'); ?></span></a>
+<?php } ?></div></div>
 <?php include __DIR__ . '/partials/footer.php'; ?>

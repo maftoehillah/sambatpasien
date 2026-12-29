@@ -64,3 +64,7 @@
     new MutationObserver(label).observe(t.tBodies[0], { childList: true });
   });
 })();
+
+(function(){function p(){document.querySelectorAll('.badge').forEach(function(b){var t=b.textContent.trim().toLowerCase();if(t==='menunggu')b.classList.add('st-wait');if(t==='sedang ditangani')b.classList.add('st-work');});}
+function go(){p();new MutationObserver(p).observe(document.body,{childList:true,subtree:true});}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();})();

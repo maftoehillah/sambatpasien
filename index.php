@@ -19,10 +19,10 @@ include 'partials/navbar.php';
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
   <div>
     
-    <h1 class="page-heading mb-1">Pengaduan Anda</h1>
+    <h1 class="page-heading mb-1">Halo, ada keluhan apa hari ini?</h1>
     <div class="text-secondary">Pantau laporan yang sudah dikirim dan jawaban petugas.</div>
   </div>
-  <a href="create-pengaduan.php" class="btn btn-primary"><i class="ti ti-message-plus me-2"></i>Buat Laporan</a>
+  <a href="create-pengaduan.php" class="btn btn-primary btn-lg"><i class="ti ti-message-plus me-2"></i>Buat Laporan</a>
 </div>
 <div class="row g-4">
   <div class="col-lg-8">
@@ -74,7 +74,7 @@ include 'partials/navbar.php';
   ?>
   <div class="col-4">
     <div class="card dashboard-card h-100"><div class="card-body">
-      <div class="d-flex justify-content-between"><div><div class="text-secondary">Menunggu Tanggapan</div><div class="h1 mb-0"><?php echo $r['jumlah']; ?></div></div><i class="ti ti-message-off icon-stat d-none d-sm-block text-danger"></i></div>
+      <div class="d-flex justify-content-between"><div><div class="text-secondary">Menunggu</div><div class="h1 mb-0"><?php echo $r['jumlah']; ?></div></div><i class="ti ti-message-off icon-stat d-none d-sm-block text-danger"></i></div>
     </div></div>
   </div>
   <?php

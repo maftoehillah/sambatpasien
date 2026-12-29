@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
 .btn,.form-control,.ts-control,.nav-link,.card,.dropdown-item{transition:background-color .15s,border-color .15s,box-shadow .15s,transform .1s}
 .btn:active{transform:scale(.97)}
 :focus-visible{outline:2px solid #0f766e;outline-offset:2px}
@@ -102,3 +103,20 @@ main>.d-flex>div:first-child{min-width:0}
 .min-w-0{min-width:0}
 .dashboard-list .badge{flex:0 0 auto}
 .public-report-item code{align-self:flex-start}
+/* tema klinik hangat */
+body{background:#f6faf9!important;color:#12312e!important;font-family:"Plus Jakarta Sans",Nunito,"Segoe UI",sans-serif!important}
+.page-heading,.card-title,.section-title{color:#12312e}
+.card{border-radius:12px;border-color:#e3eeec;box-shadow:0 1px 3px rgba(15,118,110,.06)}
+.card .table-responsive{border:0!important;box-shadow:none!important;padding:0}
+.table-app>:not(caption)>*>*{border-left:0!important;border-right:0!important;padding-top:.85rem;padding-bottom:.85rem}
+.table-app thead th{background:transparent!important}
+.row.g-4{--tblr-gutter-y:2rem}
+.badge.st-wait{background:#fef3c7!important;color:#92400e!important}
+.badge.st-work{background:#dbeafe!important;color:#1e40af!important}
+.admin-sidebar.navbar{background:#fff!important;border-right:1px solid #e3eeec}
+.admin-sidebar::after{display:none}
+.admin-sidebar .navbar-brand,.admin-sidebar .nav-link,.admin-sidebar .sidebar-section-label{color:#31524e!important}
+.admin-sidebar .nav-link.active,.admin-sidebar .nav-link:hover{background:#e6f4f1!important;color:#0f766e!important}
+.status-dot.waiting{background:#f59e0b!important}
+.status-dot.progress{background:#2563eb!important}
+.status-dot.done{background:#16a34a!important}
