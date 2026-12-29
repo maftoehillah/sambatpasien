@@ -90,3 +90,15 @@ a[href*="notifikasi=1"] .badge{position:static!important;transform:none!importan
 .table-app tr>:last-child:has(.dropdown-menu.show){z-index:20}
 /* kotak cari: garis fokus di dalam input agar tidak terpotong .table-responsive */
 .dt-container .dt-search input:focus,.dt-container .dt-search input:focus-visible{outline:0;border-color:#0f766e;box-shadow:inset 0 0 0 1px #0f766e}
+/* rapikan hal kecil: kolom judul, tombol aksi, tiket/tanggal, header halaman, dashboard */
+@media (min-width:1200px){
+.table-pengaduan:not(#tabel-pengaduan) td:nth-child(3){white-space:normal!important}
+.table-pengaduan:not(#tabel-pengaduan) td:nth-child(3) a{display:block;min-width:12rem}
+.table-app code,.table-app td[data-label="Tanggal"],.table-app td[data-label="Nomor Tiket"]{white-space:nowrap!important}
+.table-petugas td .btn-list{flex-direction:row!important}
+}
+main>.d-flex>.btn{flex:0 0 auto;white-space:nowrap}
+main>.d-flex>div:first-child{min-width:0}
+.min-w-0{min-width:0}
+.dashboard-list .badge{flex:0 0 auto}
+.public-report-item code{align-self:flex-start}
