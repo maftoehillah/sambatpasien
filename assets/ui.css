@@ -129,3 +129,16 @@ body{background:#f6faf9!important;color:#12312e!important;font-family:"Plus Jaka
 .dashboard-card .icon-stat{display:inline-block;flex:0 0 3rem;width:3rem;height:3rem;line-height:3rem;text-align:center;border-radius:.75rem;background:#e6f4f1;font-size:1.5rem}
 .dashboard-card .icon-stat.text-danger{background:#fdecec}
 @media (max-width:575.98px){.dashboard-card .icon-stat.d-none{display:none}}
+
+/* prioritas tinggi */
+.table tbody tr.prio-tinggi{box-shadow:inset 3px 0 0 #dc2626}
+.table tbody tr.prio-tinggi>td:nth-child(2){box-shadow:inset 3px 0 0 #dc2626}
+
+/* mode gelap */
+[data-bs-theme=dark] body{background:#0f1a19!important;color:#d7e3e1!important}
+[data-bs-theme=dark] .card,[data-bs-theme=dark] .navbar,[data-bs-theme=dark] .admin-sidebar.navbar,[data-bs-theme=dark] header.navbar.bg-white,[data-bs-theme=dark] .dropdown-menu,[data-bs-theme=dark] .ui-modal,[data-bs-theme=dark] .ui-toast,[data-bs-theme=dark] .ts-dropdown,[data-bs-theme=dark] .ts-control,[data-bs-theme=dark] .form-control,[data-bs-theme=dark] .form-select,[data-bs-theme=dark] .ui-cards tr,[data-bs-theme=dark] .table-card-mobile .table tr,[data-bs-theme=dark] .table-app tr>:last-child,[data-bs-theme=dark] .form-selectgroup-label{background:#152422!important;color:#d7e3e1!important;border-color:#2a3f3c!important}
+[data-bs-theme=dark] h1,[data-bs-theme=dark] .page-heading,[data-bs-theme=dark] .card-title,[data-bs-theme=dark] .section-title,[data-bs-theme=dark] .dashboard-card .h1,[data-bs-theme=dark] .datagrid-content,[data-bs-theme=dark] .detail-list dd,[data-bs-theme=dark] .form-label,[data-bs-theme=dark] .table tbody td,[data-bs-theme=dark] .public-report-item,[data-bs-theme=dark] .timeline-title,[data-bs-theme=dark] .dashboard-list a{color:#e4efed!important}
+[data-bs-theme=dark] .text-secondary,[data-bs-theme=dark] .datagrid-title,[data-bs-theme=dark] .page-pretitle,[data-bs-theme=dark] .public-menu .nav-link{color:#93aaa7!important}
+[data-bs-theme=dark] .table thead th,[data-bs-theme=dark] .card-header,[data-bs-theme=dark] .empty-state,[data-bs-theme=dark] .action-card,[data-bs-theme=dark] .next-steps .card-header{background:#1b2d2b!important;color:#c3d5d2!important;border-color:#2a3f3c!important}
+[data-bs-theme=dark] .admin-sidebar .nav-link,[data-bs-theme=dark] .admin-sidebar .navbar-brand,[data-bs-theme=dark] .admin-sidebar .sidebar-section-label{color:#b9cfcc!important}
+[data-bs-theme=dark] .apexcharts-text{fill:#c3d5d2}

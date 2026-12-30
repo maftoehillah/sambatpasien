@@ -1,3 +1,4 @@
+<script>try{if(localStorage.getItem('tema')==='gelap')document.documentElement.setAttribute('data-bs-theme','dark')}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css">
 <link rel="stylesheet" href="<?php echo $base_path; ?>assets/ui.css?v=<?php echo filemtime(__DIR__ . '/../assets/ui.css'); ?>">

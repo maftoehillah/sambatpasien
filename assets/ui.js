@@ -147,3 +147,29 @@ document.querySelectorAll('input[name=kategori] + .form-selectgroup-label').forE
   nav.innerHTML = '<li class="breadcrumb-item"><a href="daftar-' + m[2] + '.php">Daftar ' + m[2] + '</a></li><li class="breadcrumb-item active">' + m[1][0].toUpperCase() + m[1].slice(1) + '</li>';
   pre.replaceWith(nav);
 })();
+
+// Penanda prioritas tinggi di tabel admin
+document.querySelectorAll('table tbody tr').forEach(function (tr) {
+  if ([...tr.cells].some((td) => td.textContent.trim() === 'Tinggi')) tr.classList.add('prio-tinggi');
+});
+
+// Tombol mode gelap di navbar
+(function () {
+  const bar = document.querySelector('header.navbar > div');
+  if (!bar) return;
+  const root = document.documentElement, b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'btn btn-ghost-secondary btn-icon align-self-center';
+  b.setAttribute('aria-label', 'Ganti mode terang atau gelap');
+  const draw = () => { b.innerHTML = '<i class="ti ti-' + (root.getAttribute('data-bs-theme') === 'dark' ? 'sun' : 'moon') + '"></i>'; };
+  b.addEventListener('click', function () {
+    const gelap = root.getAttribute('data-bs-theme') !== 'dark';
+    root.setAttribute('data-bs-theme', gelap ? 'dark' : 'light');
+    try { localStorage.setItem('tema', gelap ? 'gelap' : 'terang'); } catch (e) {}
+    draw();
+  });
+  draw();
+  const menu = bar.querySelector('.public-menu'), akun = bar.querySelector('.ms-auto.dropdown');
+  if (menu) menu.append(b);
+  else if (akun) { akun.before(b); b.classList.add('ms-auto', 'me-2'); akun.classList.remove('ms-auto'); }
+})();
