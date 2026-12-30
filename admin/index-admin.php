@@ -48,4 +48,8 @@ if(!mysqli_num_rows($lama)) echo '<div class="list-group-item text-secondary">Se
 foreach($lama as $l){ $t=strtotime($l['tgl_pengaduan']); $hari=$t?max(0,(int)floor((time()-$t)/86400)):null; ?>
 <a class="list-group-item list-group-item-action d-flex justify-content-between gap-3" href="detail-pengaduan.php?id=<?php echo (int)$l['id_pengaduan']; ?>"><span class="text-truncate"><?php echo e($l['subjek_pengaduan']); ?></span><span class="text-secondary text-nowrap"><?php echo $hari===null?'':($hari?$hari.' hari':'Hari ini'); ?></span></a>
 <?php } ?></div></div>
+<div class="card mt-4"><div class="card-header"><h3 class="card-title">Pengaduan per kategori</h3></div><div class="card-body">
+<?php $kat=mysqli_fetch_all(mysqli_query($koneksi,'SELECT k.nama_kategori AS nama, COUNT(p.id_pengaduan) AS jumlah FROM tbl_kategori k LEFT JOIN tbl_pengaduan p ON p.id_kategori=k.id_kategori GROUP BY k.id_kategori, k.nama_kategori ORDER BY jumlah DESC'),MYSQLI_ASSOC); $total=max(1,array_sum(array_column($kat,'jumlah')));
+foreach($kat as $k){ ?><div class="mb-3"><div class="d-flex justify-content-between mb-1"><span><?php echo e($k['nama']); ?></span><strong><?php echo (int)$k['jumlah']; ?></strong></div><div class="progress progress-sm"><div class="progress-bar" style="width:<?php echo round($k['jumlah']/$total*100); ?>%"></div></div></div><?php } ?>
+</div></div>
 <?php include __DIR__ . '/partials/footer.php'; ?>

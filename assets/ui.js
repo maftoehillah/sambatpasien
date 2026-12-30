@@ -68,3 +68,25 @@
 (function(){function p(){document.querySelectorAll('.badge').forEach(function(b){var t=b.textContent.trim().toLowerCase();if(t==='menunggu')b.classList.add('st-wait');if(t==='sedang ditangani')b.classList.add('st-work');});}
 function go(){p();new MutationObserver(p).observe(document.body,{childList:true,subtree:true});}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();})();
+
+// Filter status (segmented control) di atas tabel pengaduan
+document.querySelectorAll('table').forEach(function (table) {
+  if (!window.DataTable || !DataTable.isDataTable(table)) return;
+  const api = new DataTable.Api(table);
+  const col = api.columns().header().toArray().findIndex((th) => th.textContent.trim() === 'Status');
+  if (col < 0) return;
+  const nav = document.createElement('div');
+  nav.className = 'btn-group mb-3 flex-wrap';
+  ['Semua', 'Menunggu', 'Sedang ditangani', 'Selesai'].forEach(function (label, i) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-outline-primary' + (i ? '' : ' active');
+    b.textContent = label;
+    b.addEventListener('click', function () {
+      nav.querySelectorAll('.btn').forEach((x) => x.classList.toggle('active', x === b));
+      api.column(col).search(i ? label : '').draw();
+    });
+    nav.append(b);
+  });
+  (table.closest('.table-responsive') || table).before(nav);
+});
