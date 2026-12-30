@@ -90,3 +90,49 @@ document.querySelectorAll('table').forEach(function (table) {
   });
   (table.closest('.table-responsive') || table).before(nav);
 });
+
+// Modal konfirmasi hapus: ambil form (beserta token CSRF) dari halaman hapus-*.php
+document.addEventListener('click', async function (e) {
+  const link = e.target.closest('a[href^="hapus-"]');
+  if (!link || e.ctrlKey || e.metaKey || !window.HTMLDialogElement) return;
+  e.preventDefault();
+  try {
+    const res = await fetch(link.href);
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const form = doc.querySelector('form[action^="del-"]');
+    if (!form) throw new Error('form tidak ada');
+    const info = form.closest('.card-body').querySelector('.alert span, h3');
+    const dialog = document.createElement('dialog');
+    dialog.className = 'ui-modal card';
+    dialog.innerHTML = '<div class="card-status-top bg-danger"></div><div class="card-body text-center"><i class="ti ti-alert-triangle text-danger fs-1"></i><p class="mt-2 mb-4"></p><div class="d-flex justify-content-center gap-2"><button type="button" class="btn">Batal</button></div></div>';
+    dialog.querySelector('p').textContent = info ? info.textContent.trim() : 'Hapus data ini?';
+    form.setAttribute('action', new URL(form.getAttribute('action'), res.url).href);
+    const actions = dialog.querySelector('.d-flex');
+    actions.append(document.adoptNode(form));
+    actions.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => dialog.remove());
+    document.body.append(dialog);
+    dialog.showModal();
+  } catch (err) {
+    location.href = link.href;
+  }
+});
+
+// Pesan sukses tampil sebagai toast
+document.querySelectorAll('.alert-success').forEach(function (alert) {
+  const toast = document.createElement('div');
+  toast.className = 'toast show ui-toast';
+  toast.setAttribute('role', 'status');
+  toast.innerHTML = '<div class="toast-body d-flex gap-2"><i class="ti ti-circle-check text-success fs-2"></i><div></div></div>';
+  toast.querySelector('.toast-body div').textContent = alert.textContent.trim();
+  alert.replaceWith(toast);
+  setTimeout(() => toast.remove(), 5000);
+});
+
+// Ikon pada pilihan kategori
+const ikonKategori = { Pelayanan: 'heart-handshake', Antrean: 'users', Obat: 'pill', Kebersihan: 'sparkles', Fasilitas: 'building-hospital', Petugas: 'user-shield' };
+document.querySelectorAll('input[name=kategori] + .form-selectgroup-label').forEach(function (label) {
+  const icon = document.createElement('i');
+  icon.className = 'ti ti-' + (ikonKategori[label.textContent.trim()] || 'tag') + ' me-1';
+  label.prepend(icon);
+});
