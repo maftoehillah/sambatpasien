@@ -142,3 +142,19 @@ body{background:#f6faf9!important;color:#12312e!important;font-family:"Plus Jaka
 [data-bs-theme=dark] .table thead th,[data-bs-theme=dark] .card-header,[data-bs-theme=dark] .empty-state,[data-bs-theme=dark] .action-card,[data-bs-theme=dark] .next-steps .card-header{background:#1b2d2b!important;color:#c3d5d2!important;border-color:#2a3f3c!important}
 [data-bs-theme=dark] .admin-sidebar .nav-link,[data-bs-theme=dark] .admin-sidebar .navbar-brand,[data-bs-theme=dark] .admin-sidebar .sidebar-section-label{color:#b9cfcc!important}
 [data-bs-theme=dark] .apexcharts-text{fill:#c3d5d2}
+
+/* perbaikan kontras mode gelap */
+[data-bs-theme=dark] footer{background:#0f1a19!important;color:#93aaa7!important;border-color:#2a3f3c!important}
+[data-bs-theme=dark] .admin-sidebar .nav-link.active,[data-bs-theme=dark] .admin-sidebar .nav-link:hover,[data-bs-theme=dark] .public-menu .nav-link.active{background:#1f3a36!important;color:#5eead4!important}
+[data-bs-theme=dark] .navbar-brand,[data-bs-theme=dark] .table-app td a:not(.btn),[data-bs-theme=dark] .dashboard-card .small,[data-bs-theme=dark] .btn-outline-primary:not(.active){color:#5eead4!important}
+[data-bs-theme=dark] .dashboard-card .icon-stat{background:#1f3a36;color:#5eead4}
+[data-bs-theme=dark] .dashboard-card .icon-stat.text-danger{background:#3a1f22;color:#fca5a5!important}
+[data-bs-theme=dark] .badge.st-wait{background:#3b2f12!important;color:#fcd34d!important}
+[data-bs-theme=dark] .badge.st-work{background:#172a46!important;color:#93c5fd!important}
+[data-bs-theme=dark] .public-report-item,[data-bs-theme=dark] .list-group-item,[data-bs-theme=dark] .table>:not(caption)>*>*{border-color:#2a3f3c!important}
+
+/* kolom aksi tidak lagi menutupi kolom Status */
+.table-app tr>:last-child{position:static!important;box-shadow:none!important}
+[data-bs-theme=dark] .ticket-copy{background:#1f3a36;border-color:#2a3f3c;color:#5eead4}
+[data-bs-theme=dark] .flatpickr-calendar{filter:invert(.9) hue-rotate(180deg)}
+@media (min-width:1200px) and (max-width:1399.98px){.table-pengaduan th:nth-child(9),.table-pengaduan td:nth-child(9){display:none}}
