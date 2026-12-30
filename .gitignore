@@ -1,4 +1,5 @@
 buktifoto/*
 !buktifoto/.gitkeep
+!buktifoto/.htaccess
 .env
 *.log
