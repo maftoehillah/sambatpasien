@@ -136,3 +136,14 @@ document.querySelectorAll('input[name=kategori] + .form-selectgroup-label').forE
   icon.className = 'ti ti-' + (ikonKategori[label.textContent.trim()] || 'tag') + ' me-1';
   label.prepend(icon);
 });
+
+// Breadcrumb di halaman detail, ubah, dan balas
+(function () {
+  const m = location.pathname.match(/(detail|ubah|balas)-(pengaduan|masyarakat|petugas)\.php$/);
+  const pre = document.querySelector('.page-pretitle');
+  if (!m || !pre) return;
+  const nav = document.createElement('ol');
+  nav.className = 'breadcrumb mb-1';
+  nav.innerHTML = '<li class="breadcrumb-item"><a href="daftar-' + m[2] + '.php">Daftar ' + m[2] + '</a></li><li class="breadcrumb-item active">' + m[1][0].toUpperCase() + m[1].slice(1) + '</li>';
+  pre.replaceWith(nav);
+})();
