@@ -158,3 +158,11 @@ body{background:#f6faf9!important;color:#12312e!important;font-family:"Plus Jaka
 [data-bs-theme=dark] .ticket-copy{background:#1f3a36;border-color:#2a3f3c;color:#5eead4}
 [data-bs-theme=dark] .flatpickr-calendar{filter:invert(.9) hue-rotate(180deg)}
 @media (min-width:1200px) and (max-width:1399.98px){.table-pengaduan th:nth-child(9),.table-pengaduan td:nth-child(9){display:none}}
+
+/* ponsel */
+@media (max-width:767.98px){
+header.navbar .navbar-brand{margin-left:.5rem;margin-right:auto}
+main.container-xl .row.g-4{--tblr-gutter-x:1rem}
+.btn-group.flex-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.btn-group.flex-wrap>.btn{margin:0!important;border-radius:.5rem!important}
+}
