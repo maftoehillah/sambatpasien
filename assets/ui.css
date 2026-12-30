@@ -104,7 +104,7 @@ main>.d-flex>div:first-child{min-width:0}
 .dashboard-list .badge{flex:0 0 auto}
 .public-report-item code{align-self:flex-start}
 /* tema klinik hangat */
-body{background:#f6faf9!important;color:#12312e!important;font-family:"Plus Jakarta Sans",Nunito,"Segoe UI",sans-serif!important}
+body{background:#f6faf9!important;color:#12312e!important;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif!important}
 .page-heading,.card-title,.section-title{color:#12312e}
 .card{border-radius:12px;border-color:#e3eeec;box-shadow:0 1px 3px rgba(15,118,110,.06)}
 .card .table-responsive{border:0!important;box-shadow:none!important;padding:0}

@@ -13,11 +13,10 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/css/tabler.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.1/dist/tabler-icons.min.css">
   <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
-  <style>@font-face { font-family: "Nunito"; src: url("<?php echo $base_path; ?>font/Nunito-Regular.ttf") format("truetype"); font-display: swap; }</style>
   <style>
     :root { --tblr-primary: #0f766e; --tblr-primary-rgb: 15, 118, 110; --app-ink: #172b4d; --app-line: #d8dee8; }
     html, body { min-height: 100%; }
-    body { background: #f4f6f9; color: #293241; font-family: "Nunito", "Segoe UI", Arial, sans-serif; font-size: 1rem; line-height: 1.55; }
+    body { background: #f4f6f9; color: #293241; font-size: 1rem; line-height: 1.55; }
     .d-flex.min-vh-100 > .flex-fill { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
     .d-flex.min-vh-100 > .flex-fill > main { flex: 1 0 auto; }
     .d-flex.min-vh-100 > .flex-fill > footer { flex: 0 0 auto; }
