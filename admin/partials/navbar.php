@@ -6,7 +6,7 @@
     <div class="navbar-brand d-lg-none text-primary fw-bold"><i class="ti ti-heart-handshake me-2"></i>SambatPasien</div>
     <div class="ms-auto dropdown">
       <button class="btn btn-ghost-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-        <span class="avatar avatar-sm bg-teal-lt"><?php echo e(strtoupper(substr($_SESSION['nama'] ?? 'P', 0, 1))); ?></span> <?php echo e($_SESSION['nama'] ?? 'Pengguna'); ?>
+        <span class="avatar avatar-sm bg-teal-lt"><?php echo e(strtoupper(substr($_SESSION['nama'] ?? 'P', 0, 1))); ?></span> <span class="d-none d-sm-inline ms-1"><?php echo e($_SESSION['nama'] ?? 'Pengguna'); ?></span>
       </button>
       <div class="dropdown-menu dropdown-menu-end">
         <a class="dropdown-item" href="ubah-akun.php"><i class="ti ti-user-edit me-2"></i>Ubah Akun</a>

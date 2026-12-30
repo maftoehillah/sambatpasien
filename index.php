@@ -19,7 +19,7 @@ include 'partials/navbar.php';
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
   <div>
     
-    <div class="page-pretitle">Layanan pengaduan</div><h1 class="page-heading mb-1">Halo, ada keluhan apa hari ini?</h1>
+    <h1 class="page-heading mb-1">Halo, ada keluhan apa hari ini?</h1>
     <div class="text-secondary">Pantau laporan yang sudah dikirim dan jawaban petugas.</div>
   </div>
   <a href="create-pengaduan.php" class="btn btn-primary btn-lg"><i class="ti ti-message-plus me-2"></i>Buat Laporan</a>

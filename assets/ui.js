@@ -57,7 +57,7 @@
     }));
     label();
     // Daftar pasien cukup ramping: tetap tabel mulai 768px
-    const sempit = matchMedia('(max-width:767.98px)'), pasien = t.id === 'tabel-pengaduan';
+    const sempit = matchMedia('(max-width:767.98px)'), pasien = !!t.closest('.public-list-card');
     const mode = () => t.classList.toggle('ui-cards', !pasien || sempit.matches);
     sempit.addEventListener('change', mode);
     mode();
@@ -76,19 +76,29 @@ document.querySelectorAll('table').forEach(function (table) {
   const col = api.columns().header().toArray().findIndex((th) => th.textContent.trim() === 'Status');
   if (col < 0) return;
   const nav = document.createElement('div');
-  nav.className = 'btn-group mb-3 flex-wrap';
+  nav.className = 'nav nav-tabs card-header-tabs flex-wrap';
+  const isi = api.column(col).data().toArray().map(String);
   ['Semua', 'Menunggu', 'Sedang ditangani', 'Selesai'].forEach(function (label, i) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'btn btn-outline-primary' + (i ? '' : ' active');
+    b.className = 'nav-link text-nowrap' + (i ? '' : ' active');
     b.textContent = label;
+    const n = document.createElement('span');
+    n.className = 'badge bg-secondary-lt ms-2';
+    n.textContent = i ? isi.filter((h) => h.includes('>' + label + '<')).length : isi.length;
+    b.append(n);
     b.addEventListener('click', function () {
-      nav.querySelectorAll('.btn').forEach((x) => x.classList.toggle('active', x === b));
+      nav.querySelectorAll('.nav-link').forEach((x) => x.classList.toggle('active', x === b));
       api.column(col).search(i ? label : '').draw();
     });
     nav.append(b);
   });
-  (table.closest('.table-responsive') || table).before(nav);
+  const badan = table.closest('.card-body');
+  if (!badan) return (table.closest('.table-responsive') || table).before(nav);
+  const kepala = document.createElement('div');
+  kepala.className = 'card-header d-block';
+  kepala.append(nav);
+  badan.before(kepala);
 });
 
 // Modal konfirmasi hapus: ambil form (beserta token CSRF) dari halaman hapus-*.php

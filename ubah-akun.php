@@ -4,7 +4,7 @@ $page='Ubah'; $page_title='Ubah Akun'; $base_path=''; include 'koneksi.php';
 $idm=$_SESSION['id_masyarakat']; $data=mysqli_query($koneksi,"select * from tbl_masyarakat where id_masyarakat='$idm'"); $row=mysqli_fetch_array($data);
 include 'partials/head.php'; include 'partials/navbar.php';
 ?>
-<div class="mb-4"><div class="page-pretitle">Layanan pengaduan</div><h1 class="page-heading mb-1">Akun Saya</h1><div class="text-secondary">Perbarui nama atau kata sandi akun Anda.</div></div>
+<div class="mb-4"><h1 class="page-heading mb-1">Akun Saya</h1><div class="text-secondary">Perbarui nama atau kata sandi akun Anda.</div></div>
 <?php if(isset($_GET['pesan'])){ ?><div class="alert alert-<?php echo $_GET['pesan']=='sukses'?'success':'danger'; ?>" role="alert"><?php echo $_GET['pesan']=='sukses'?'Data berhasil diubah.':'Pastikan data sudah benar. Ulangi password harus sama jika muncul pesan tersebut.'; ?></div><?php } ?>
 <div class="card account-card"><div class="card-header"><h3 class="card-title">Informasi akun</h3></div><div class="card-body"><form action="update-akun.php" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
 <input type="hidden" name="IdMasyarakat" value="<?php echo $_SESSION['id_masyarakat']; ?>">

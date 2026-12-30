@@ -13,7 +13,7 @@ include __DIR__ . '/partials/sidebar.php';
 include __DIR__ . '/partials/navbar.php';
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <div><div class="page-pretitle">Panel pengelola</div><h1 class="page-heading mb-1">Dashboard Petugas</h1><div class="text-secondary">Lihat antrean laporan dan catat tindak lanjutnya.</div></div>
+  <div><h1 class="page-heading mb-1">Dashboard Petugas</h1><div class="text-secondary">Lihat antrean laporan dan catat tindak lanjutnya.</div></div>
   <span class="badge bg-teal-lt text-teal"><i class="ti ti-user-check me-1"></i>Petugas</span>
 </div>
 <div class="card action-card mb-4"><div class="card-body d-flex flex-wrap align-items-center gap-3"><div class="avatar avatar-lg bg-teal-lt"><i class="ti ti-inbox fs-2"></i></div><div class="flex-fill"><div class="section-title">Antrean yang perlu dikerjakan</div><div class="text-secondary">Mulai dari laporan yang belum ditanggapi dan tulis jawaban yang mudah dipahami.</div></div><a class="btn btn-primary flex-shrink-0" href="pesan-pengaduan.php">Buka antrean <i class="ti ti-arrow-right ms-2"></i></a></div></div>

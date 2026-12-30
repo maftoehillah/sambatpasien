@@ -12,7 +12,7 @@ html, body { min-height: 100%; }
     .table tbody td { color: #334155; }
     .table-app tbody tr { transition: background-color .15s ease; }
     .table-app tbody tr:hover { background: #f8fafc; }
-    .table-app td:first-child, .table-app th:first-child { text-align: center !important; width: 4rem; }
+    .table-app td:first-child:not(:has(.avatar)), .table-app:not(:has(td .avatar)) th:first-child { text-align: center !important; width: 4rem; }
     .table-app td:last-child, .table-app th:last-child { white-space: nowrap; }
     .table-app td .btn-list { flex-wrap: nowrap; }
     .table-app td a:not(.btn) { color: #0f766e; font-weight: 600; text-decoration: none; }
