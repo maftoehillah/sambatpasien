@@ -1,0 +1,50 @@
+/* Aturan yang dipakai halaman warga dan admin */
+html, body { min-height: 100%; }
+    h1 { color: #172b4d; font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -.035em; }
+    .text-secondary { color: #52606d !important; }
+    .card-body { padding: 1.5rem; }
+    .card-title { font-size: 1.1rem; font-weight: 800; color: #172b4d; }
+    .btn { font-size: .98rem; font-weight: 700; padding: .65rem 1rem; }
+    .btn-list { gap: .5rem; }
+    .table { margin-bottom: 0; width: 100% !important; }
+    .table > :not(caption) > * > * { padding: .9rem .75rem; }
+    .table thead th { background: #f0f3f7; color: #344563; font-size: .82rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+    .table tbody td { color: #334155; }
+    .table-app tbody tr { transition: background-color .15s ease; }
+    .table-app tbody tr:hover { background: #f8fafc; }
+    .table-app td:first-child, .table-app th:first-child { text-align: center !important; width: 4rem; }
+    .table-app td:last-child, .table-app th:last-child { white-space: nowrap; }
+    .table-app td .btn-list { flex-wrap: nowrap; }
+    .table-app td a:not(.btn) { color: #0f766e; font-weight: 600; text-decoration: none; }
+    .table-app td a:not(.btn):hover { text-decoration: underline; }
+    .dataTable-top, .dt-layout-row:first-child { margin-bottom: 1rem; }
+    .dataTable-bottom, .dt-layout-row:last-child { margin-top: 1rem; }
+    .dataTable-input, .dt-search input, .dt-length select { border: 1px solid #cbd5e1; border-radius: .375rem; min-height: 2.25rem; padding: .375rem .625rem; }
+    .dt-search, .dt-length { color: #64748b; font-size: .875rem; }
+    .dataTable-pagination a, .dt-paging-button { border-radius: .375rem !important; }
+    footer { font-size: .8125rem; }
+    @media (max-width: 575.98px) {
+      .table { min-width: 42rem; } }
+    @media (max-width: 575.98px) {
+        .dt-layout-row { row-gap: .75rem; } }
+    @media (max-width: 575.98px) {
+      .dt-search, .dt-length { width: 100%; } }
+    @media (max-width: 575.98px) {
+      .dt-search input { width: min(100%, 16rem); } }
+    .navbar.navbar-expand-md { min-height: 4.25rem; box-shadow: 0 2px 8px rgba(31,45,61,.06); }
+    .dashboard-card { border-top: 0; position: relative; overflow: hidden; }
+    .dashboard-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: #0f766e; }
+    .dashboard-card .h1 { color: var(--app-ink); font-size: 2.5rem; font-weight: 800; letter-spacing: -.04em; }
+    .dashboard-card .small { color: #0f766e; font-weight: 700; text-decoration: none; }
+    .dashboard-card .small:hover { text-decoration: underline; }
+    .page-kicker { color: #0f766e; font-size: .8rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .page-heading { color: var(--app-ink); font-size: clamp(1.5rem, 2.5vw, 2rem); letter-spacing: -.035em; }
+    .welcome-panel { background: linear-gradient(115deg, #0f766e, #115e59); border: 0; color: #fff; box-shadow: 0 10px 24px rgba(15, 118, 110, .16); }
+    .welcome-panel .text-secondary { color: rgba(255,255,255,.76) !important; }
+    .section-title { color: var(--app-ink); font-size: 1.15rem; font-weight: 900; letter-spacing: -.01em; }
+    .row:not(.row-cards) > [class*="col-"] { align-self: flex-start; }
+    .dashboard-tools { align-items: stretch; }
+    .dashboard-tools > [class*="col-"] { display: flex; align-self: stretch; }
+    .dashboard-tools > [class*="col-"] > .card { width: 100%; height: auto; display: flex; flex-direction: column; }
+    .dashboard-tools > [class*="col-"] > .card > .card-body { flex: 1 1 auto; }
+    .icon-stat { color: #0f766e; font-size: 2rem; }

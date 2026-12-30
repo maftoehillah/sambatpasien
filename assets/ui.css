@@ -100,7 +100,6 @@ a[href*="notifikasi=1"] .badge{position:static!important;transform:none!importan
 }
 main>.d-flex>.btn{flex:0 0 auto;white-space:nowrap}
 main>.d-flex>div:first-child{min-width:0}
-.min-w-0{min-width:0}
 .dashboard-list .badge{flex:0 0 auto}
 .public-report-item code{align-self:flex-start}
 /* tema klinik hangat */

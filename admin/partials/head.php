@@ -13,6 +13,7 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/css/tabler.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.1/dist/tabler-icons.min.css">
   <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
+  <link rel="stylesheet" href="<?php echo $base_path; ?>assets/base.css">
   <link rel="stylesheet" href="<?php echo $base_path; ?>assets/admin.css">
   <?php include __DIR__ . '/../../partials/ui.php'; ?>
 </head>
