@@ -13,7 +13,7 @@ include __DIR__ . '/partials/sidebar.php';
 include __DIR__ . '/partials/navbar.php';
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <div><h1 class="page-heading mb-1">Dashboard Admin</h1><div class="text-secondary">Pantau laporan masuk dan kelola pengguna dari satu tempat.</div></div>
+  <div><div class="page-pretitle">Panel pengelola</div><h1 class="page-heading mb-1">Dashboard Admin</h1><div class="text-secondary">Pantau laporan masuk dan kelola pengguna dari satu tempat.</div></div>
   <span class="badge bg-teal-lt text-teal"><i class="ti ti-shield-check me-1"></i>Administrator</span>
 </div>
 <div class="row g-3 mb-4 dashboard-tools">

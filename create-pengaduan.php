@@ -4,7 +4,7 @@ if (empty($_SESSION['email'])) { header("location:login.php?pesan=no"); exit; }
 include 'koneksi.php'; $page='Buat'; $page_title='Buat Laporan'; $base_path='';
 include 'partials/head.php'; include 'partials/navbar.php';
 ?>
-<div class="mb-4"><h1 class="page-heading mb-1">Buat Laporan</h1><div class="text-secondary">Isi laporan dengan jelas agar petugas dapat menindaklanjutinya.</div></div>
+<div class="mb-4"><div class="page-pretitle">Layanan pengaduan</div><h1 class="page-heading mb-1">Buat Laporan</h1><div class="text-secondary">Isi laporan dengan jelas agar petugas dapat menindaklanjutinya.</div></div>
 <?php if (isset($_GET['pesan'])) { $pesan=$_GET['pesan']; $pesan_teks=$pesan=='sukses'?'Data berhasil dikirim.':($pesan=='ekstensi'?'Format foto tidak didukung. Gunakan JPG, JPEG, PNG, atau BMP.':($pesan=='lengkapi'?'Subjek, laporan, dan data wajib harus diisi.':'Pastikan data sudah diisi dengan benar.')); ?><div class="alert alert-<?php echo $pesan=='sukses'?'success':'danger'; ?>" role="alert"><i class="ti ti-alert-circle me-2"></i><?php echo $pesan_teks; ?></div><?php } ?>
 <div class="row g-4"><div class="col-lg-8"><div class="card"><div class="card-body">
 <form action="add-pengaduan.php" method="post" enctype="multipart/form-data">

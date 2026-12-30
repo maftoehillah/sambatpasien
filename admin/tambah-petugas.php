@@ -10,7 +10,7 @@ include __DIR__ . '/partials/sidebar.php';
 include __DIR__ . '/partials/navbar.php';
 $pesan = ['lengkapi' => 'Lengkapi semua data. Kata sandi minimal 6 karakter dan harus sama.', 'email' => 'Email sudah dipakai akun lain.', 'gagal' => 'Petugas gagal ditambahkan.'];
 ?>
-<div class="mb-4"><h1 class="page-heading mb-1">Tambah petugas</h1><div class="text-secondary">Buat akun baru untuk petugas layanan.</div></div>
+<div class="mb-4"><div class="page-pretitle">Panel pengelola</div><h1 class="page-heading mb-1">Tambah petugas</h1><div class="text-secondary">Buat akun baru untuk petugas layanan.</div></div>
 <div class="card">
   <div class="card-header"><h3 class="card-title">Informasi petugas</h3></div>
   <div class="card-body">
