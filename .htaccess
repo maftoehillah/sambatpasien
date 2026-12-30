@@ -4,3 +4,9 @@ Options All -Indexes
 
 # Folder git tidak boleh diakses dari web
 RedirectMatch 404 /\.git
+
+# Cookie sesi tidak bisa dibaca JavaScript atau dikirim dari situs lain
+<IfModule mod_php.c>
+	php_flag session.cookie_httponly On
+	php_value session.cookie_samesite Lax
+</IfModule>

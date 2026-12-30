@@ -166,3 +166,13 @@ main.container-xl .row.g-4{--tblr-gutter-x:1rem}
 .btn-group.flex-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .btn-group.flex-wrap>.btn{margin:0!important;border-radius:.5rem!important}
 }
+
+.ui-bell .dropdown-menu{position:absolute;right:0;left:auto}
+.dt-container{padding:5px}
+.btn-list>.btn,.d-flex>.btn{flex-shrink:0}
+.public-report-item{min-width:0}
+.row>[class*="col"]{min-width:0}
+.card .badge{flex-shrink:0;white-space:nowrap}
+.table-app td:nth-child(3){min-width:12rem!important}
+.min-w-0{min-width:0}
+.table-app .btn:focus-visible{outline-offset:-4px!important;box-shadow:none!important}.table-app .btn-primary:focus-visible{outline-color:#fff!important}
